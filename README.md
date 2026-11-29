@@ -167,3 +167,20 @@ GitHub: [@likhithacg](https://github.com/likhithacg)
 ## 📄 License
 
 This project is developed for academic and educational purposes.
+
+## 📸 Project Screenshots
+
+### Screenshot 1
+![HAPPENIN Screenshot 1](HAPPENIN_1.png)
+
+### Screenshot 2
+![HAPPENIN Screenshot 2](HAPPENIN_2.png)
+
+### Screenshot 3
+![HAPPENIN Screenshot 3](HAPPENIN_3.png)
+
+### Screenshot 4
+![HAPPENIN Screenshot 4](HAPPENIN_4.png)
+
+### Screenshot 5
+![HAPPENIN Screenshot 5](HAPPENIN_5.png)
