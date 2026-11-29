@@ -1,0 +1,27 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Java and Maven
+target/
+*.class
+*.jar
+*.war
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+
+# macOS files
+.DS_Store
+
+# Logs
+*.log
+
+# Local configuration
+application-local.properties
+
+.DS_Store

@@ -1,0 +1,1996 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAPPENIN | Discover. Experience. Connect.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #F4EFE6;
+            --cream-light: #FAF7F1;
+            --plum: #1B1520;
+            --plum-light: #29212D;
+            --gold: #C39A55;
+            --gold-light: #E4C88F;
+            --text: #211B25;
+            --muted: #89808D;
+            --white: #FFFFFF;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* NAVIGATION */
+        .navbar {
+            min-height: 86px;
+            padding: 0 10.8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--plum);
+            color: var(--cream);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(228, 200, 143, .2);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 5px;
+            color: var(--gold-light);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            font-size: 12px;
+            letter-spacing: 1.1px;
+            color: #E8E0E9;
+            transition: .3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-light);
+        }
+
+        .nav-button {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold-light);
+            padding: 14px 25px;
+            letter-spacing: 1.5px;
+            font-size: 12px;
+            transition: .3s;
+        }
+
+        .nav-button:hover {
+            background: var(--gold);
+            color: var(--plum);
+        }
+
+        /* BUTTONS */
+        .btn-gold {
+            display: inline-block;
+            background: linear-gradient(110deg, #E7CC96, #C49B59);
+            color: #211725;
+            border: none;
+            padding: 17px 32px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            transition: .3s;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(145, 108, 49, .2);
+        }
+
+        .btn-gold:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--text);
+            padding: 16px 30px;
+            margin-left: 12px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            transition: .3s;
+        }
+
+        .btn-outline:hover {
+            background: var(--plum);
+            color: var(--cream);
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 630px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 65px;
+            padding: 75px 10.8%;
+            background: var(--cream);
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 460px;
+            object-fit: cover;
+        }
+
+        .hero-content {
+            padding: 15px 0;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 11px;
+            letter-spacing: 5px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(43px, 5vw, 65px);
+            line-height: 1.12;
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .hero p {
+            font-size: 15px;
+            line-height: 1.9;
+            color: var(--muted);
+            margin-bottom: 30px;
+        }
+
+        /* TRUST STRIP */
+        .trust-strip {
+            background: var(--plum);
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            padding: 33px 10%;
+        }
+
+        .trust-item {
+            text-align: center;
+            border-right: 1px solid rgba(228, 200, 143, .25);
+        }
+
+        .trust-item:last-child {
+            border: none;
+        }
+
+        .trust-item strong {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            color: var(--gold-light);
+            margin-bottom: 6px;
+        }
+
+        .trust-item span {
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: #C9BEC9;
+        }
+
+        /* GENERAL SECTIONS */
+        .section {
+            padding: 90px 10.8%;
+            background: var(--cream);
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-heading small {
+            color: var(--gold);
+            letter-spacing: 4px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 43px;
+            font-weight: 500;
+            margin-top: 12px;
+            color: var(--text);
+        }
+
+        .section-heading p {
+            font-size: 14px;
+            color: var(--muted);
+            margin-top: 12px;
+        }
+
+        /* CATEGORIES */
+        .categories-section {
+            background: var(--cream-light);
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .category-card {
+            height: 230px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            padding: 23px;
+            overflow: hidden;
+            transition: .35s;
+        }
+
+        .category-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(transparent, rgba(22, 16, 25, .85));
+        }
+
+        .category-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .category-card h3 {
+            position: relative;
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            font-weight: 500;
+        }
+
+        .category-card:nth-child(1) {
+            background-image: url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800');
+        }
+
+        .category-card:nth-child(2) {
+            background-image: url('https://images.unsplash.com/photo-1506157786151-b8491531f063?w=800');
+        }
+
+        .category-card:nth-child(3) {
+            background-image: url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=800');
+        }
+
+        .category-card:nth-child(4) {
+            background-image: url('https://images.unsplash.com/photo-1552664730-d307ca884978?w=800');
+        }
+
+        /* EVENTS */
+        .events-section {
+            background: #F0EAE0;
+        }
+
+        .event-toolbar {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .search-box {
+            width: 100%;
+            max-width: 400px;
+            padding: 15px 18px;
+            background: #FAF7F1;
+            border: 1px solid #D8CCB9;
+            color: var(--text);
+            outline: none;
+            font-family: inherit;
+        }
+
+        .search-box:focus {
+            border-color: var(--gold);
+        }
+
+        .filter-select {
+            padding: 14px 20px;
+            background: #FAF7F1;
+            color: var(--text);
+            border: 1px solid #D8CCB9;
+            font-family: inherit;
+        }
+
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .event-card {
+            background: #FAF7F1;
+            border: 1px solid #E5DCCE;
+            transition: .35s;
+            overflow: hidden;
+        }
+
+        .event-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 35px rgba(49, 35, 35, .1);
+            border-color: var(--gold);
+        }
+
+        .event-image {
+            height: 220px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .event-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: .5s;
+        }
+
+        .event-card:hover .event-image img {
+            transform: scale(1.06);
+        }
+
+        .event-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--gold-light);
+            color: var(--plum);
+            padding: 8px 12px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .event-info {
+            padding: 23px;
+        }
+
+        .event-info small {
+            color: var(--gold);
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .event-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            font-weight: 500;
+            margin: 12px 0;
+            color: var(--text);
+        }
+
+        .event-info p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 9px;
+        }
+
+        .event-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 1px solid #E9E0D5;
+            padding-top: 18px;
+            margin-top: 18px;
+        }
+
+        .event-price {
+            color: #A77E3E;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .view-event {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--text);
+            padding: 10px 14px;
+            font-size: 10px;
+            letter-spacing: 1px;
+            transition: .3s;
+        }
+
+        .view-event:hover {
+            background: var(--gold);
+            color: var(--plum);
+        }
+
+        .empty-message {
+            grid-column: 1/-1;
+            text-align: center;
+            padding: 45px;
+            color: var(--muted);
+        }
+
+        /* MY BOOKINGS */
+        .bookings-section {
+            background: var(--cream-light);
+        }
+
+        .booking-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .booking-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .booking-card {
+            background: #FFFFFF;
+            border: 1px solid #E5DCCE;
+            border-left: 4px solid var(--gold);
+            padding: 25px;
+            transition: .3s;
+        }
+
+        .booking-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(49, 35, 35, .08);
+        }
+
+        .booking-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .booking-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .booking-id {
+            font-size: 11px;
+            color: var(--muted);
+            letter-spacing: 1px;
+        }
+
+        .booking-status {
+            display: inline-block;
+            padding: 8px 11px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            background: #E8F1E5;
+            color: #426B3D;
+            white-space: nowrap;
+        }
+
+        .booking-status.pending {
+            background: #FFF1D9;
+            color: #966B25;
+        }
+
+        .booking-status.cancelled {
+            background: #F7E5E3;
+            color: #A33A35;
+        }
+
+        .booking-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            border-top: 1px solid #E9E0D5;
+            padding-top: 18px;
+        }
+
+        .booking-detail small {
+            display: block;
+            font-size: 10px;
+            letter-spacing: 1.2px;
+            color: var(--muted);
+            margin-bottom: 7px;
+        }
+
+        .booking-detail strong {
+            font-size: 14px;
+            color: var(--text);
+        }
+
+        .booking-empty {
+            grid-column: 1/-1;
+            text-align: center;
+            padding: 55px 25px;
+            background: #FFFFFF;
+            border: 1px solid #E5DCCE;
+        }
+
+        .booking-empty h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .booking-empty p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+
+        .booking-message {
+            text-align: center;
+            padding: 25px;
+            color: var(--muted);
+            grid-column: 1/-1;
+        }
+
+        /* PROMO */
+        .promo {
+            margin: 85px 10.8%;
+            padding: 80px 30px;
+            text-align: center;
+            background:
+                linear-gradient(rgba(27, 21, 32, .7), rgba(27, 21, 32, .82)),
+                url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1600') center/cover;
+            color: white;
+        }
+
+        .promo .eyebrow {
+            color: var(--gold-light);
+        }
+
+        .promo h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 43px;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .promo p {
+            color: #E4DDE4;
+            margin-bottom: 28px;
+            font-size: 14px;
+        }
+
+        /* ORGANIZERS */
+        .organizer-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 65px;
+            align-items: center;
+        }
+
+        .organizer-image {
+            width: 100%;
+            height: 440px;
+            object-fit: cover;
+        }
+
+        .organizer-text small {
+            color: var(--gold);
+            letter-spacing: 4px;
+            font-size: 11px;
+        }
+
+        .organizer-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 47px;
+            line-height: 1.2;
+            font-weight: 500;
+            margin: 24px 0;
+            color: var(--text);
+        }
+
+        .organizer-text p {
+            color: var(--muted);
+            line-height: 1.9;
+            font-size: 15px;
+            margin-bottom: 28px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #17111D;
+            color: #EDE5ED;
+            padding: 70px 10.8% 25px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 70px;
+            padding-bottom: 50px;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            letter-spacing: 5px;
+            color: var(--gold-light);
+        }
+
+        .footer-content p {
+            color: #B9AEBB;
+            line-height: 1.9;
+            font-size: 13px;
+            margin-top: 20px;
+            max-width: 350px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 17px;
+        }
+
+        .footer-links strong {
+            color: var(--gold-light);
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        .footer-links a {
+            color: #B9AEBB;
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold-light);
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(228, 200, 143, .18);
+            padding-top: 23px;
+            text-align: center;
+            color: #938895;
+            font-size: 11px;
+        }
+
+        /* SIGN IN POPUP */
+        .login-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 600;
+            background: rgba(18, 13, 21, .75);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .login-modal.active {
+            display: flex;
+        }
+
+        .login-box {
+            position: relative;
+            background: var(--cream-light);
+            width: 100%;
+            max-width: 430px;
+            padding: 42px;
+            border: 1px solid var(--gold);
+        }
+
+        .login-box .eyebrow {
+            margin-bottom: 15px;
+        }
+
+        .login-box h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            font-weight: 500;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+
+        .login-box>p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .login-box label {
+            display: block;
+            font-size: 11px;
+            letter-spacing: 1px;
+            margin: 18px 0 9px;
+            color: #6E626F;
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #D8CCB9;
+            background: white;
+            color: var(--text);
+            font-family: inherit;
+            outline: none;
+        }
+
+        .login-box input:focus {
+            border-color: var(--gold);
+        }
+
+        .login-submit {
+            width: 100%;
+            margin-top: 25px;
+        }
+
+        .login-message {
+            font-size: 13px;
+            margin-top: 15px;
+            color: #A33A35;
+            line-height: 1.5;
+        }
+
+        .login-close {
+            position: absolute;
+            top: 12px;
+            right: 15px;
+            border: none;
+            background: transparent;
+            font-size: 27px;
+            color: var(--text);
+        }
+
+        /* EVENT DETAILS POPUP */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 500;
+            background: rgba(18, 13, 21, .72);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            position: relative;
+            background: var(--cream-light);
+            width: 100%;
+            max-width: 650px;
+            max-height: 92vh;
+            overflow-y: auto;
+            border: 1px solid var(--gold);
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .modal-body h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            font-weight: 500;
+            margin: 12px 0;
+            color: var(--text);
+        }
+
+        .modal-body p {
+            color: var(--muted);
+            line-height: 1.8;
+            font-size: 14px;
+            margin-bottom: 13px;
+        }
+
+        .detail-label {
+            color: var(--gold);
+            font-size: 10px;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            z-index: 2;
+            width: 38px;
+            height: 38px;
+            background: var(--plum);
+            border: 1px solid var(--gold);
+            color: white;
+            font-size: 24px;
+        }
+
+        .modal-close:hover {
+            background: var(--gold);
+            color: var(--plum);
+        }
+
+        /* TICKET SELECTOR */
+        .ticket-selector {
+            margin: 25px 0;
+            padding: 22px;
+            background: #F0E9DE;
+            border: 1px solid #D9C8A7;
+        }
+
+        .ticket-selector label {
+            display: block;
+            color: #9A733C;
+            font-size: 11px;
+            letter-spacing: 2px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .quantity-btn {
+            width: 48px;
+            height: 45px;
+            flex-shrink: 0;
+            background: var(--plum);
+            border: none;
+            color: var(--gold-light);
+            font-size: 24px;
+        }
+
+        .quantity-btn:hover:not(:disabled) {
+            background: var(--gold);
+            color: var(--plum);
+        }
+
+        .quantity-btn:disabled {
+            opacity: .4;
+            cursor: not-allowed;
+        }
+
+        .quantity-control input {
+            width: 100%;
+            min-width: 0;
+            height: 45px;
+            text-align: center;
+            background: white;
+            border: 1px solid #D8C9B4;
+            color: var(--text);
+            font-size: 20px;
+            font-weight: 700;
+            outline: none;
+            appearance: textfield;
+            -moz-appearance: textfield;
+        }
+
+        .quantity-control input::-webkit-inner-spin-button,
+        .quantity-control input::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+        }
+
+        .quantity-note {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 12px;
+        }
+
+        .booking-total {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 20px;
+            color: var(--text);
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .booking-total strong {
+            color: #9B7135;
+            font-size: 21px;
+        }
+
+        .modal-book-button {
+            width: 100%;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:950px) {
+            .navbar {
+                padding: 0 5%;
+            }
+
+            .hero {
+                padding: 60px 6%;
+                gap: 35px;
+            }
+
+            .section {
+                padding: 75px 6%;
+            }
+
+            .categories {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .event-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .booking-list {
+                grid-template-columns: 1fr;
+            }
+
+            .organizer-section {
+                gap: 35px;
+            }
+
+            footer {
+                padding-left: 6%;
+                padding-right: 6%;
+            }
+        }
+
+        @media(max-width:650px) {
+            .navbar {
+                min-height: 75px;
+                padding: 15px 5%;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .logo {
+                font-size: 23px;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: space-between;
+                gap: 8px;
+                flex-wrap: wrap;
+            }
+
+            .nav-links a {
+                font-size: 9px;
+            }
+
+            .nav-button {
+                padding: 9px 12px;
+                font-size: 10px;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 35px 6% 60px;
+                gap: 30px;
+            }
+
+            .hero-image {
+                height: 270px;
+            }
+
+            .hero h1 {
+                font-size: 47px;
+            }
+
+            .trust-strip {
+                padding: 25px 3%;
+            }
+
+            .trust-item strong {
+                font-size: 17px;
+            }
+
+            .trust-item span {
+                font-size: 7px;
+                letter-spacing: 1px;
+            }
+
+            .section {
+                padding: 60px 6%;
+            }
+
+            .section-heading h2 {
+                font-size: 34px;
+            }
+
+            .categories,
+            .event-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .category-card {
+                height: 200px;
+            }
+
+            .event-toolbar {
+                flex-direction: column;
+            }
+
+            .search-box {
+                max-width: none;
+            }
+
+            .promo {
+                margin: 50px 5%;
+                padding: 55px 7%;
+            }
+
+            .promo h2 {
+                font-size: 33px;
+            }
+
+            .organizer-section {
+                grid-template-columns: 1fr;
+            }
+
+            .organizer-image {
+                height: 280px;
+            }
+
+            .organizer-text h2 {
+                font-size: 37px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 35px;
+            }
+
+            .footer-content>div:first-child {
+                grid-column: 1/-1;
+            }
+
+            .modal-body {
+                padding: 22px;
+            }
+
+            .login-box {
+                padding: 30px 23px;
+            }
+
+            .booking-card {
+                padding: 20px;
+            }
+
+            .booking-card-top {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <a href="#home" class="logo">HAPPENIN</a>
+
+        <div class="nav-links">
+            <a href="#home">HOME</a>
+            <a href="#categories">CATEGORIES</a>
+            <a href="#events">EXPLORE</a>
+            <a href="#my-bookings">MY BOOKINGS</a>
+            <a href="#organizers">ORGANIZERS</a>
+
+            <button class="nav-button" id="navLoginButton" onclick="showLoginMessage()">
+                SIGN IN
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <img class="hero-image"
+            src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1200&q=85"
+            alt="Live event concert">
+
+        <div class="hero-content">
+            <div class="eyebrow">DISCOVER SOMETHING EXTRAORDINARY</div>
+
+            <h1>
+                Every moment<br>
+                deserves to be<br>
+                <span>experienced.</span>
+            </h1>
+
+            <p>
+                Discover unforgettable events, extraordinary experiences
+                and inspiring communities. Find your next favourite
+                moment with HAPPENIN.
+            </p>
+
+            <a href="#events"><button class="btn-gold">EXPLORE EVENTS →</button></a>
+            <a href="#categories"><button class="btn-outline">DISCOVER MORE</button></a>
+        </div>
+    </section>
+
+    <!-- TRUST STRIP -->
+    <section class="trust-strip">
+        <div class="trust-item">
+            <strong>Discover</strong>
+            <span>EXPLORE NEW EXPERIENCES</span>
+        </div>
+        <div class="trust-item">
+            <strong>Experience</strong>
+            <span>MAKE EVERY MOMENT COUNT</span>
+        </div>
+        <div class="trust-item">
+            <strong>Connect</strong>
+            <span>BRING PEOPLE TOGETHER</span>
+        </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="section categories-section" id="categories">
+        <div class="section-heading">
+            <small>FIND YOUR INTEREST</small>
+            <h2>Explore Categories</h2>
+            <p>Something exciting is always happening.</p>
+        </div>
+
+        <div class="categories">
+            <a href="#events" class="category-card" onclick="filterCategory('Technology')">
+                <h3>Technology</h3>
+            </a>
+            <a href="#events" class="category-card" onclick="filterCategory('Music')">
+                <h3>Music & Concerts</h3>
+            </a>
+            <a href="#events" class="category-card" onclick="filterCategory('Business')">
+                <h3>Business</h3>
+            </a>
+            <a href="#events" class="category-card" onclick="filterCategory('Workshop')">
+                <h3>Workshops</h3>
+            </a>
+        </div>
+    </section>
+
+    <!-- EVENTS -->
+    <section class="section events-section" id="events">
+        <div class="section-heading">
+            <small>HANDPICKED EXPERIENCES</small>
+            <h2>Explore What's Happening</h2>
+            <p>Find events that inspire you, excite you and bring you together.</p>
+        </div>
+
+        <div class="event-toolbar">
+            <input type="text" id="searchInput" class="search-box" placeholder="Search events or locations..."
+                oninput="displayEvents()">
+
+            <select id="categoryFilter" class="filter-select" onchange="displayEvents()">
+                <option value="">All Categories</option>
+                <option value="Technology">Technology</option>
+                <option value="Music">Music</option>
+                <option value="Business">Business</option>
+                <option value="Workshop">Workshop</option>
+                <option value="Education">Education</option>
+            </select>
+        </div>
+
+        <div class="event-grid" id="eventGrid">
+            <p class="empty-message">Loading experiences...</p>
+        </div>
+    </section>
+
+    <!-- MY BOOKINGS -->
+    <section class="section bookings-section" id="my-bookings">
+        <div class="section-heading">
+            <small>YOUR HAPPENIN EXPERIENCES</small>
+            <h2>My Bookings</h2>
+            <p>All your event reservations, together in one place.</p>
+        </div>
+
+        <div class="booking-toolbar">
+            <p id="bookingWelcome" style="color:var(--muted);font-size:14px;">
+                Sign in to view your bookings.
+            </p>
+
+            <button class="btn-gold" id="refreshBookingsButton" onclick="loadMyBookings()">
+                REFRESH BOOKINGS ↻
+            </button>
+        </div>
+
+        <div class="booking-list" id="bookingList">
+            <div class="booking-empty">
+                <h3>Your next experience awaits.</h3>
+                <p>Sign in to see your event bookings here.</p>
+                <button class="btn-gold" onclick="showLoginMessage()">SIGN IN →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROMO -->
+    <section class="promo">
+        <div class="eyebrow">YOUR NEXT STORY STARTS HERE</div>
+        <h2>Make Memories That Last</h2>
+        <p>
+            Discover new places, meet inspiring people and experience
+            something unforgettable.
+        </p>
+        <a href="#events"><button class="btn-gold">FIND YOUR NEXT EVENT →</button></a>
+    </section>
+
+    <!-- ORGANIZERS -->
+    <section class="section" id="organizers">
+        <div class="organizer-section">
+            <img class="organizer-image"
+                src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1200&q=85"
+                alt="Crowd enjoying a live event">
+
+            <div class="organizer-text">
+                <small>FOR EVENT ORGANIZERS</small>
+                <h2>Make your next event unforgettable.</h2>
+                <p>
+                    Bring your vision to life. Create and publish events,
+                    reach your audience, manage registrations and grow
+                    your community with HAPPENIN.
+                </p>
+                <button class="btn-gold" onclick="showOrganizerMessage()">START ORGANIZING →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div>
+                <a href="#home" class="footer-logo">HAPPENIN</a>
+                <p>
+                    Discover. Experience. Connect. A world of
+                    extraordinary events and unforgettable moments,
+                    all in one place.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <strong>EXPLORE</strong>
+                <a href="#events">Discover Events</a>
+                <a href="#categories">Categories</a>
+                <a href="#organizers">For Organizers</a>
+            </div>
+
+            <div class="footer-links">
+                <strong>HAPPENIN</strong>
+                <a href="#home">About Us</a>
+                <a href="#organizers">Contact</a>
+                <a href="#home">Privacy Policy</a>
+            </div>
+        </div>
+
+        <div class="copyright">© 2026 HAPPENIN. All Rights Reserved.</div>
+    </footer>
+
+    <!-- SIGN IN POPUP -->
+    <div class="login-modal" id="loginModal" onclick="closeLoginOutside(event)">
+        <div class="login-box">
+            <button class="login-close" type="button" onclick="closeLoginModal()">×</button>
+
+            <div class="eyebrow">WELCOME TO HAPPENIN</div>
+            <h2>Sign In</h2>
+            <p>Sign in to discover events and book your experiences.</p>
+
+            <form id="loginForm" onsubmit="loginUser(event)">
+                <label for="loginEmail">EMAIL ADDRESS</label>
+                <input type="email" id="loginEmail" placeholder="Enter your email" autocomplete="username" required>
+
+                <label for="loginPassword">PASSWORD</label>
+                <input type="password" id="loginPassword" placeholder="Enter your password"
+                    autocomplete="current-password" required>
+
+                <button type="submit" class="btn-gold login-submit" id="loginSubmit">SIGN IN →</button>
+                <div class="login-message" id="loginMessage" role="alert"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- EVENT DETAILS POPUP -->
+    <div class="modal" id="eventModal" onclick="closeModalOutside(event)">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeEventModal()">×</button>
+
+            <img id="detailImage" class="modal-image" src="" alt="Event image">
+
+            <div class="modal-body">
+                <small class="detail-label" id="detailCategory"></small>
+                <h2 id="detailTitle">Event Title</h2>
+                <p id="detailDescription"></p>
+
+                <p><span class="detail-label">DATE & TIME</span><br><span id="detailDate"></span></p>
+                <p><span class="detail-label">LOCATION</span><br><span id="detailLocation"></span></p>
+                <p><span class="detail-label">PRICE PER TICKET</span><br><span id="detailPrice"></span></p>
+                <p><span class="detail-label">CAPACITY</span><br><span id="detailCapacity"></span></p>
+
+                <div class="ticket-selector">
+                    <label for="ticketCount">SELECT NUMBER OF TICKETS</label>
+
+                    <div class="quantity-control">
+                        <button type="button" class="quantity-btn" id="decreaseTickets"
+                            onclick="changeTicketQuantity(-1)">−</button>
+
+                        <input type="number" id="ticketCount" min="1" max="10" value="1" step="1" inputmode="numeric"
+                            onchange="validateTicketQuantity()" oninput="updateBookingTotal()">
+
+                        <button type="button" class="quantity-btn" id="increaseTickets"
+                            onclick="changeTicketQuantity(1)">+</button>
+                    </div>
+
+                    <div class="quantity-note" id="quantityNote">Select between 1 and 10 tickets.</div>
+
+                    <div class="booking-total">
+                        <span>TOTAL AMOUNT</span>
+                        <strong id="bookingTotal">FREE</strong>
+                    </div>
+                </div>
+
+                <button class="btn-gold modal-book-button" onclick="startBooking()">BOOK TICKETS →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        const API_URL = "http://localhost:8080/api/events";
+        const LOGIN_URL = "http://localhost:8080/api/users/login";
+        const BOOKING_URL = "http://localhost:8080/api/bookings";
+
+        let allEvents = [];
+        let selectedEvent = null;
+
+        /* EVENT IMAGES */
+        const fallbackImages = {
+            Technology: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=900",
+            Music: "https://images.unsplash.com/photo-1506157786151-b8491531f063?w=900",
+            Business: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=900",
+            Workshop: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=900",
+            Education: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=900"
+        };
+
+        function getEventImage(event) {
+            return fallbackImages[event.category] ||
+                "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=900";
+        }
+
+        /* CHECK LOGIN SESSION */
+        function getLoggedInUser() {
+            try {
+                return JSON.parse(sessionStorage.getItem("happeninUser"));
+            } catch {
+                return null;
+            }
+        }
+
+        function updateLoginButton() {
+            const button = document.getElementById("navLoginButton");
+            const user = getLoggedInUser();
+
+            if (user) {
+                button.textContent = "HI, " + (user.fullName || "USER").split(" ")[0].toUpperCase();
+                button.title = "Click to sign out";
+            } else {
+                button.textContent = "SIGN IN";
+                button.title = "Sign in to HAPPENIN";
+            }
+        }
+
+        /* LOAD EVENTS */
+        async function loadEvents() {
+            const grid = document.getElementById("eventGrid");
+
+            try {
+                const response = await fetch(API_URL);
+
+                if (!response.ok) throw new Error("Could not load events");
+
+                allEvents = await response.json();
+                displayEvents();
+
+            } catch (error) {
+                console.error(error);
+                grid.innerHTML = `
+                    <p class="empty-message">
+                        Unable to connect to HAPPENIN.
+                        Please make sure the backend is running.
+                    </p>
+                `;
+            }
+        }
+
+        /* DISPLAY EVENTS */
+        function displayEvents() {
+            const grid = document.getElementById("eventGrid");
+            const search = document.getElementById("searchInput").value.toLowerCase();
+            const category = document.getElementById("categoryFilter").value;
+
+            const filteredEvents = allEvents.filter(event => {
+                const matchesSearch =
+                    (event.title || "").toLowerCase().includes(search) ||
+                    (event.location || "").toLowerCase().includes(search) ||
+                    (event.category || "").toLowerCase().includes(search);
+
+                const matchesCategory = !category || event.category === category;
+                return matchesSearch && matchesCategory;
+            });
+
+            if (filteredEvents.length === 0) {
+                grid.innerHTML = `<p class="empty-message">No events found. Try another search.</p>`;
+                return;
+            }
+
+            grid.innerHTML = filteredEvents.map(event => {
+                const image = getEventImage(event);
+
+                const price = Number(event.price) === 0
+                    ? "FREE"
+                    : "₹" + Number(event.price).toLocaleString("en-IN");
+
+                const date = event.startDateTime
+                    ? new Date(event.startDateTime).toLocaleDateString("en-IN", {
+                        day: "numeric", month: "short", year: "numeric"
+                    })
+                    : "Date to be announced";
+
+                return `
+                    <article class="event-card">
+                        <div class="event-image">
+                            <img src="${image}" alt="${escapeHTML(event.title)}">
+                            <span class="event-tag">${escapeHTML(event.category || "EVENT")}</span>
+                        </div>
+
+                        <div class="event-info">
+                            <small>${date}</small>
+                            <h3>${escapeHTML(event.title)}</h3>
+                            <p>📍 ${escapeHTML(event.location || "Location to be announced")}</p>
+
+                            <div class="event-bottom">
+                                <span class="event-price">${price}</span>
+                                <button class="view-event" onclick="openEventDetails(${Number(event.id)})">
+                                    VIEW DETAILS →
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        /* HTML ESCAPING */
+        function escapeHTML(value) {
+            return String(value ?? "").replace(/[&<>"']/g, character => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            })[character]);
+        }
+
+        /* CATEGORY FILTER */
+        function filterCategory(category) {
+            document.getElementById("categoryFilter").value = category;
+            displayEvents();
+        }
+
+        /* SIGN IN POPUP */
+        function showLoginMessage() {
+            const user = getLoggedInUser();
+
+            if (user) {
+                const shouldLogout = confirm(
+                    "You are signed in as " + user.fullName +
+                    ". Do you want to sign out?"
+                );
+
+                if (shouldLogout) {
+                    sessionStorage.removeItem("happeninUser");
+                    updateLoginButton();
+
+                    document.getElementById("bookingWelcome").textContent =
+                        "Sign in to view your bookings.";
+
+                    document.getElementById("bookingList").innerHTML = `
+                        <div class="booking-empty">
+                            <h3>Your next experience awaits.</h3>
+                            <p>Sign in to see your event bookings here.</p>
+                            <button class="btn-gold" onclick="showLoginMessage()">SIGN IN →</button>
+                        </div>
+                    `;
+
+                    alert("You have signed out successfully.");
+                }
+                return;
+            }
+
+            document.getElementById("loginMessage").textContent = "";
+            document.getElementById("loginModal").classList.add("active");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeLoginModal() {
+            document.getElementById("loginModal").classList.remove("active");
+            document.body.style.overflow = "";
+        }
+
+        function closeLoginOutside(event) {
+            if (event.target.id === "loginModal") closeLoginModal();
+        }
+
+        /* LOGIN API CONNECTION */
+        async function loginUser(event) {
+            event.preventDefault();
+
+            const email = document.getElementById("loginEmail").value.trim();
+            const password = document.getElementById("loginPassword").value;
+            const message = document.getElementById("loginMessage");
+            const button = document.getElementById("loginSubmit");
+
+            message.textContent = "";
+            button.disabled = true;
+            button.textContent = "SIGNING IN...";
+
+            try {
+                const response = await fetch(LOGIN_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email: email, password: password })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Invalid email or password.");
+                }
+
+                if (!data.id || !data.role) {
+                    throw new Error("Login response is incomplete. Please check the backend response.");
+                }
+
+                const user = {
+                    id: data.id,
+                    fullName: data.fullName,
+                    email: data.email,
+                    role: data.role
+                };
+
+                sessionStorage.setItem("happeninUser", JSON.stringify(user));
+
+                updateLoginButton();
+                closeLoginModal();
+                document.getElementById("loginForm").reset();
+
+                alert("Welcome to HAPPENIN, " + data.fullName + "!");
+
+                if (user.role === "ATTENDEE") {
+                    loadMyBookings();
+                }
+
+            } catch (error) {
+                message.textContent = error.message || "Unable to sign in. Please try again.";
+            } finally {
+                button.disabled = false;
+                button.textContent = "SIGN IN →";
+            }
+        }
+
+        /* OPEN EVENT DETAILS */
+        function openEventDetails(eventId) {
+            selectedEvent = allEvents.find(event => Number(event.id) === Number(eventId));
+            if (!selectedEvent) return;
+
+            document.getElementById("detailImage").src = getEventImage(selectedEvent);
+            document.getElementById("detailCategory").textContent = selectedEvent.category || "EVENT";
+            document.getElementById("detailTitle").textContent = selectedEvent.title || "";
+            document.getElementById("detailDescription").textContent =
+                selectedEvent.description || "Discover this exciting experience.";
+
+            document.getElementById("detailDate").textContent =
+                selectedEvent.startDateTime
+                    ? new Date(selectedEvent.startDateTime).toLocaleString("en-IN")
+                    : "To be announced";
+
+            document.getElementById("detailLocation").textContent =
+                selectedEvent.location || "To be announced";
+
+            const price = Number(selectedEvent.price) || 0;
+
+            document.getElementById("detailPrice").textContent =
+                price === 0 ? "FREE" : "₹" + price.toLocaleString("en-IN");
+
+            document.getElementById("detailCapacity").textContent =
+                selectedEvent.capacity ?? "Not specified";
+
+            const capacity = Number(selectedEvent.capacity);
+            const maxTickets = Math.min(10, capacity > 0 ? capacity : 10);
+
+            const ticketInput = document.getElementById("ticketCount");
+            ticketInput.min = 1;
+            ticketInput.max = maxTickets;
+            ticketInput.value = 1;
+
+            document.getElementById("quantityNote").textContent =
+                "You can select up to " + maxTickets + " ticket(s).";
+
+            updateBookingTotal();
+
+            document.getElementById("eventModal").classList.add("active");
+            document.body.style.overflow = "hidden";
+        }
+
+        /* MAXIMUM TICKETS */
+        function getMaximumTickets() {
+            return Number(document.getElementById("ticketCount").max) || 10;
+        }
+
+        /* INCREASE AND DECREASE */
+        function changeTicketQuantity(change) {
+            const input = document.getElementById("ticketCount");
+            let quantity = Number(input.value);
+
+            if (!Number.isInteger(quantity)) quantity = 1;
+
+            quantity += change;
+            quantity = Math.max(1, Math.min(getMaximumTickets(), quantity));
+
+            input.value = quantity;
+            updateBookingTotal();
+        }
+
+        /* VALIDATE QUANTITY */
+        function validateTicketQuantity() {
+            const input = document.getElementById("ticketCount");
+            let quantity = Number(input.value);
+
+            if (!Number.isInteger(quantity) || quantity < 1) quantity = 1;
+
+            quantity = Math.min(quantity, getMaximumTickets());
+            input.value = quantity;
+
+            updateBookingTotal();
+        }
+
+        /* UPDATE TOTAL */
+        function updateBookingTotal() {
+            if (!selectedEvent) return;
+
+            const input = document.getElementById("ticketCount");
+            const quantity = Number(input.value);
+            const maximum = getMaximumTickets();
+
+            document.getElementById("decreaseTickets").disabled = quantity <= 1;
+            document.getElementById("increaseTickets").disabled = quantity >= maximum;
+
+            const price = Number(selectedEvent.price) || 0;
+            const total = price * (Number.isFinite(quantity) ? quantity : 0);
+
+            document.getElementById("bookingTotal").textContent =
+                total === 0 ? "FREE" : "₹" + total.toLocaleString("en-IN");
+        }
+
+        /* CLOSE EVENT POPUP */
+        function closeEventModal() {
+            document.getElementById("eventModal").classList.remove("active");
+            document.body.style.overflow = "";
+            selectedEvent = null;
+        }
+
+        function closeModalOutside(event) {
+            if (event.target.id === "eventModal") closeEventModal();
+        }
+
+        /* KEYBOARD ESCAPE */
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape") {
+                closeEventModal();
+                closeLoginModal();
+            }
+        });
+
+        /* BOOKING BUTTON — CONNECTED TO BACKEND */
+        async function startBooking() {
+            if (!selectedEvent) {
+                alert("Please select an event first.");
+                return;
+            }
+
+            const user = getLoggedInUser();
+
+            if (!user) {
+                closeEventModal();
+                alert("Please sign in before booking tickets.");
+                showLoginMessage();
+                return;
+            }
+
+            if (user.role !== "ATTENDEE") {
+                alert("Only attendee accounts can book tickets.");
+                return;
+            }
+
+            validateTicketQuantity();
+
+            const ticketCount = Number(document.getElementById("ticketCount").value);
+
+            if (!Number.isInteger(ticketCount) ||
+                ticketCount < 1 ||
+                ticketCount > getMaximumTickets()) {
+                alert("Please select a valid ticket quantity.");
+                return;
+            }
+
+            const bookingButton = document.querySelector(".modal-book-button");
+            bookingButton.disabled = true;
+            bookingButton.textContent = "PROCESSING BOOKING...";
+
+            try {
+                const response = await fetch(BOOKING_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        userId: user.id,
+                        eventId: selectedEvent.id,
+                        ticketCount: ticketCount
+                    })
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.message || "Booking failed. Please try again.");
+                }
+
+                const statusMessage = result.bookingStatus === "CONFIRMED"
+                    ? "BOOKING CONFIRMED!"
+                    : "BOOKING CREATED — PAYMENT PENDING";
+
+                alert(
+                    statusMessage +
+                    "\n\nEvent: " + result.eventTitle +
+                    "\nTickets: " + result.ticketCount +
+                    "\nBooking ID: " + result.bookingId +
+                    "\nStatus: " + result.bookingStatus
+                );
+
+                closeEventModal();
+
+                // Refresh the attendee's bookings after successful booking.
+                await loadMyBookings();
+
+            } catch (error) {
+                console.error("Booking error:", error);
+                alert(error.message || "Unable to connect to HAPPENIN. Please try again.");
+            } finally {
+                bookingButton.disabled = false;
+                bookingButton.textContent = "BOOK TICKETS →";
+            }
+        }
+
+        /* MY BOOKINGS — LOAD FROM BACKEND */
+        async function loadMyBookings() {
+            const user = getLoggedInUser();
+            const bookingList = document.getElementById("bookingList");
+            const welcome = document.getElementById("bookingWelcome");
+            const refreshButton = document.getElementById("refreshBookingsButton");
+
+            if (!user) {
+                welcome.textContent = "Sign in to view your bookings.";
+
+                bookingList.innerHTML = `
+                    <div class="booking-empty">
+                        <h3>Your next experience awaits.</h3>
+                        <p>Sign in to see your event bookings here.</p>
+                        <button class="btn-gold" onclick="showLoginMessage()">SIGN IN →</button>
+                    </div>
+                `;
+                return;
+            }
+
+            if (user.role !== "ATTENDEE") {
+                welcome.textContent = "My Bookings is available for attendee accounts.";
+
+                bookingList.innerHTML = `
+                    <div class="booking-empty">
+                        <h3>Attendee access required</h3>
+                        <p>Sign in with an attendee account to view event bookings.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            welcome.textContent = "Welcome back, " + user.fullName + ". Here are your reservations.";
+            bookingList.innerHTML = `<p class="booking-message">Loading your bookings...</p>`;
+
+            refreshButton.disabled = true;
+            refreshButton.textContent = "LOADING...";
+
+            try {
+                const response = await fetch(BOOKING_URL + "/user/" + encodeURIComponent(user.id));
+
+                if (!response.ok) {
+                    throw new Error("Unable to load your bookings. Please try again.");
+                }
+
+                const bookings = await response.json();
+
+                if (!Array.isArray(bookings) || bookings.length === 0) {
+                    bookingList.innerHTML = `
+                        <div class="booking-empty">
+                            <h3>No bookings yet.</h3>
+                            <p>You haven't booked any events. Discover something exciting today.</p>
+                            <a href="#events"><button class="btn-gold">EXPLORE EVENTS →</button></a>
+                        </div>
+                    `;
+                    return;
+                }
+
+                bookingList.innerHTML = bookings.map(booking => {
+                    const status = String(booking.bookingStatus || "UNKNOWN").toUpperCase();
+
+                    let statusClass = "";
+                    if (status.includes("PENDING")) statusClass = "pending";
+                    if (status.includes("CANCEL")) statusClass = "cancelled";
+
+                    const bookingDate = booking.bookingDate
+                        ? new Date(booking.bookingDate).toLocaleString("en-IN", {
+                            day: "numeric",
+                            month: "short",
+                            year: "numeric",
+                            hour: "2-digit",
+                            minute: "2-digit"
+                        })
+                        : "Not available";
+
+                    return `
+                        <article class="booking-card">
+                            <div class="booking-card-top">
+                                <div>
+                                    <h3>${escapeHTML(booking.eventTitle || "Event")}</h3>
+                                    <span class="booking-id">
+                                        BOOKING ID: #${escapeHTML(booking.bookingId)}
+                                    </span>
+                                </div>
+
+                                <span class="booking-status ${statusClass}">
+                                    ${escapeHTML(status.replaceAll("_", " "))}
+                                </span>
+                            </div>
+
+                            <div class="booking-details">
+                                <div class="booking-detail">
+                                    <small>NUMBER OF TICKETS</small>
+                                    <strong>${escapeHTML(booking.ticketCount)}</strong>
+                                </div>
+
+                                <div class="booking-detail">
+                                    <small>BOOKING DATE</small>
+                                    <strong>${escapeHTML(bookingDate)}</strong>
+                                </div>
+
+                                <div class="booking-detail">
+                                    <small>BOOKED BY</small>
+                                    <strong>${escapeHTML(booking.attendeeName || user.fullName)}</strong>
+                                </div>
+
+                                <div class="booking-detail">
+                                    <small>BOOKING STATUS</small>
+                                    <strong>${escapeHTML(status.replaceAll("_", " "))}</strong>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }).join("");
+
+            } catch (error) {
+                console.error("My bookings error:", error);
+
+                bookingList.innerHTML = `
+                    <div class="booking-empty">
+                        <h3>Couldn't load your bookings.</h3>
+                        <p>${escapeHTML(error.message)}</p>
+                        <button class="btn-gold" onclick="loadMyBookings()">TRY AGAIN ↻</button>
+                    </div>
+                `;
+            } finally {
+                refreshButton.disabled = false;
+                refreshButton.textContent = "REFRESH BOOKINGS ↻";
+            }
+        }
+
+        /* ORGANIZER BUTTON */
+        function showOrganizerMessage() {
+            const user = getLoggedInUser();
+
+            if (!user) {
+                alert("Please sign in before accessing organizer features.");
+                showLoginMessage();
+                return;
+            }
+
+            if (user.role !== "ORGANIZER" && user.role !== "ADMIN") {
+                alert("Your account does not have organizer access.");
+                return;
+            }
+
+            alert("Organizer dashboard will be connected next.");
+        }
+
+        /* START APPLICATION */
+        updateLoginButton();
+        loadEvents();
+
+        // Load bookings automatically if an attendee is already signed in.
+        if (getLoggedInUser()?.role === "ATTENDEE") {
+            loadMyBookings();
+        }
+    </script>
+
+</body>
+
+</html>

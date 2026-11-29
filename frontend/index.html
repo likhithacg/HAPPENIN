@@ -1,0 +1,4547 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAPPENIN | Discover. Experience. Connect.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- RAZORPAY CHECKOUT -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        :root {
+            --cream: #F4EFE6;
+            --cream-light: #FAF7F1;
+            --plum: #1B1520;
+            --plum-light: #29212D;
+            --gold: #C39A55;
+            --gold-light: #E4C88F;
+            --text: #211B25;
+            --muted: #89808D
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text)
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit
+        }
+
+        .navbar {
+            min-height: 86px;
+            padding: 0 10.8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--plum);
+            color: var(--cream);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #e4c88f33
+        }
+
+        .logo,
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 5px;
+            color: var(--gold-light)
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 18px
+        }
+
+        .nav-links a {
+            font-size: 10px;
+            letter-spacing: 1px;
+            color: #E8E0E9;
+            transition: .3s
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-light)
+        }
+
+        .nav-button {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold-light);
+            padding: 14px 22px;
+            letter-spacing: 1.5px;
+            font-size: 11px
+        }
+
+        .nav-button:hover {
+            background: var(--gold);
+            color: var(--plum)
+        }
+
+        .btn-gold {
+            display: inline-block;
+            background: linear-gradient(110deg, #E7CC96, #C49B59);
+            color: #211725;
+            border: none;
+            padding: 16px 28px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.3px;
+            transition: .3s
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px #916c3133
+        }
+
+        .btn-gold:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+            transform: none
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--text);
+            padding: 15px 26px;
+            margin-left: 12px;
+            font-size: 11px;
+            letter-spacing: 1px
+        }
+
+        .hero {
+            min-height: 600px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 60px;
+            padding: 70px 10.8%
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 440px;
+            object-fit: cover
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 11px;
+            letter-spacing: 5px;
+            font-weight: 600;
+            margin-bottom: 25px
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(43px, 5vw, 65px);
+            line-height: 1.12;
+            font-weight: 500;
+            margin-bottom: 25px
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+            font-style: italic
+        }
+
+        .hero p {
+            font-size: 15px;
+            line-height: 1.9;
+            color: var(--muted);
+            margin-bottom: 30px
+        }
+
+        .trust-strip {
+            background: var(--plum);
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            padding: 33px 10%
+        }
+
+        .trust-item {
+            text-align: center;
+            border-right: 1px solid #e4c88f40
+        }
+
+        .trust-item:last-child {
+            border: 0
+        }
+
+        .trust-item strong {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            color: var(--gold-light);
+            margin-bottom: 6px
+        }
+
+        .trust-item span {
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: #C9BEC9
+        }
+
+        .section {
+            padding: 85px 10.8%;
+            background: var(--cream)
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 42px
+        }
+
+        .section-heading small {
+            color: var(--gold);
+            letter-spacing: 4px;
+            font-size: 11px;
+            font-weight: 600
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 43px;
+            font-weight: 500;
+            margin-top: 12px
+        }
+
+        .section-heading p {
+            font-size: 14px;
+            color: var(--muted);
+            margin-top: 12px
+        }
+
+        .categories-section,
+        .bookings-section,
+        .tickets-section,
+        #recommendations {
+            background: var(--cream-light)
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px
+        }
+
+        .category-card {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            padding: 23px;
+            transition: .35s
+        }
+
+        .category-card:before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(transparent, #161019d9)
+        }
+
+        .category-card:hover {
+            transform: translateY(-6px)
+        }
+
+        .category-card h3 {
+            position: relative;
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            font-weight: 500
+        }
+
+        .category-card:nth-child(1) {
+            background-image: url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800')
+        }
+
+        .category-card:nth-child(2) {
+            background-image: url('https://images.unsplash.com/photo-1506157786151-b8491531f063?w=800')
+        }
+
+        .category-card:nth-child(3) {
+            background-image: url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=800')
+        }
+
+        .category-card:nth-child(4) {
+            background-image: url('https://images.unsplash.com/photo-1552664730-d307ca884978?w=800')
+        }
+
+        .events-section {
+            background: #F0EAE0
+        }
+
+        .event-toolbar {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 35px
+        }
+
+        .search-box {
+            width: 100%;
+            max-width: 400px;
+            padding: 15px 18px;
+            background: #FAF7F1;
+            border: 1px solid #D8CCB9;
+            outline: none;
+            font-family: inherit
+        }
+
+        .search-box:focus {
+            border-color: var(--gold)
+        }
+
+        .filter-select {
+            padding: 14px 20px;
+            background: #FAF7F1;
+            border: 1px solid #D8CCB9;
+            font-family: inherit
+        }
+
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px
+        }
+
+        .event-card {
+            background: #FAF7F1;
+            border: 1px solid #E5DCCE;
+            transition: .35s;
+            overflow: hidden
+        }
+
+        .event-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 35px #3123231a;
+            border-color: var(--gold)
+        }
+
+        .event-image {
+            height: 210px;
+            position: relative;
+            overflow: hidden
+        }
+
+        .event-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: .5s
+        }
+
+        .event-card:hover .event-image img {
+            transform: scale(1.06)
+        }
+
+        .event-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--gold-light);
+            color: var(--plum);
+            padding: 8px 12px;
+            font-size: 10px;
+            font-weight: 700
+        }
+
+        .event-info {
+            padding: 23px
+        }
+
+        .event-info small {
+            color: var(--gold);
+            font-size: 11px;
+            letter-spacing: 1px
+        }
+
+        .event-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            font-weight: 500;
+            margin: 12px 0
+        }
+
+        .event-info p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 9px
+        }
+
+        .event-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 1px solid #E9E0D5;
+            padding-top: 18px;
+            margin-top: 18px
+        }
+
+        .event-price {
+            color: #A77E3E;
+            font-weight: 700;
+            font-size: 14px
+        }
+
+        .view-event {
+            background: transparent;
+            border: 1px solid var(--gold);
+            padding: 10px 14px;
+            font-size: 10px;
+            letter-spacing: 1px
+        }
+
+        .view-event:hover {
+            background: var(--gold);
+            color: var(--plum)
+        }
+
+        .empty-message {
+            grid-column: 1/-1;
+            text-align: center;
+            padding: 45px;
+            color: var(--muted)
+        }
+
+        .recommendation-label {
+            display: inline-block;
+            color: #765324;
+            background: #F1E2C5;
+            padding: 7px 11px;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 10px
+        }
+
+        .recommendation-reason {
+            color: #8B6432 !important;
+            font-size: 12px !important;
+            margin-top: 10px;
+            line-height: 1.5
+        }
+
+        .booking-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px
+        }
+
+        .booking-list,
+        .ticket-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px
+        }
+
+        .booking-card,
+        .ticket-card {
+            background: white;
+            border: 1px solid #E5DCCE;
+            border-left: 4px solid var(--gold);
+            padding: 25px;
+            transition: .3s
+        }
+
+        .booking-card:hover,
+        .ticket-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px #31232314
+        }
+
+        .booking-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 20px
+        }
+
+        .booking-card h3,
+        .ticket-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 500;
+            margin-bottom: 8px
+        }
+
+        .booking-id {
+            font-size: 11px;
+            color: var(--muted);
+            letter-spacing: 1px
+        }
+
+        .booking-status,
+        .ticket-status {
+            display: inline-block;
+            padding: 8px 11px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            background: #E8F1E5;
+            color: #426B3D;
+            white-space: nowrap
+        }
+
+        .booking-status.pending {
+            background: #FFF1D9;
+            color: #966B25
+        }
+
+        .booking-status.cancelled,
+        .ticket-status.cancelled {
+            background: #F7E5E3;
+            color: #A33A35
+        }
+
+        .ticket-status.used {
+            background: #E9E5F4;
+            color: #59477F
+        }
+
+        .booking-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            border-top: 1px solid #E9E0D5;
+            padding-top: 18px
+        }
+
+        .booking-detail small,
+        .ticket-detail small {
+            display: block;
+            font-size: 10px;
+            letter-spacing: 1.2px;
+            color: var(--muted);
+            margin-bottom: 7px
+        }
+
+        .booking-detail strong {
+            font-size: 14px
+        }
+
+        .booking-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid #E9E0D5
+        }
+
+        .cancel-booking-btn {
+            background: transparent;
+            border: 1px solid #B34A43;
+            color: #A33A35;
+            padding: 11px 17px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px
+        }
+
+        .cancel-booking-btn:hover {
+            background: #A33A35;
+            color: white
+        }
+
+        .cancel-booking-btn:disabled {
+            opacity: .55;
+            cursor: not-allowed
+        }
+
+        .booking-empty {
+            grid-column: 1/-1;
+            text-align: center;
+            padding: 55px 25px;
+            background: white;
+            border: 1px solid #E5DCCE
+        }
+
+        .booking-empty h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 500;
+            margin-bottom: 12px
+        }
+
+        .booking-empty p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 22px
+        }
+
+        .booking-message {
+            text-align: center;
+            padding: 25px;
+            color: var(--muted);
+            grid-column: 1/-1
+        }
+
+        .ticket-card {
+            border-left: 4px solid var(--gold);
+            padding: 25px
+        }
+
+        .ticket-card-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            align-items: flex-start
+        }
+
+        .ticket-code {
+            font-size: 12px;
+            letter-spacing: 1px;
+            color: #A77E3E;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+            margin: 8px 0 18px
+        }
+
+        .ticket-content {
+            display: grid;
+            grid-template-columns: 155px 1fr;
+            gap: 22px;
+            align-items: center;
+            border-top: 1px solid #E9E0D5;
+            padding-top: 20px
+        }
+
+        .ticket-qr {
+            width: 155px;
+            height: 155px;
+            object-fit: contain;
+            background: white;
+            border: 1px solid #E5DCCE;
+            padding: 7px
+        }
+
+        .ticket-details {
+            display: grid;
+            gap: 13px
+        }
+
+        .ticket-detail strong {
+            font-size: 13px;
+            overflow-wrap: anywhere
+        }
+
+        .ticket-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid #E9E0D5
+        }
+
+        .ticket-download {
+            display: inline-block;
+            background: var(--plum);
+            color: var(--gold-light);
+            padding: 12px 17px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            border: 1px solid var(--gold)
+        }
+
+        .ticket-download:hover {
+            background: var(--gold);
+            color: var(--plum)
+        }
+
+        .ticket-note {
+            font-size: 11px;
+            color: var(--muted);
+            line-height: 1.6;
+            margin-top: 12px
+        }
+
+        .promo {
+            margin: 85px 10.8%;
+            padding: 80px 30px;
+            text-align: center;
+            background: linear-gradient(#1b1520b3, #1b1520d1), url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1600') center/cover;
+            color: white
+        }
+
+        .promo .eyebrow {
+            color: var(--gold-light)
+        }
+
+        .promo h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 43px;
+            font-weight: 500;
+            margin-bottom: 15px
+        }
+
+        .promo p {
+            color: #E4DDE4;
+            margin-bottom: 28px;
+            font-size: 14px
+        }
+
+        .organizer-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 65px;
+            align-items: center
+        }
+
+        .organizer-image {
+            width: 100%;
+            height: 440px;
+            object-fit: cover
+        }
+
+        .organizer-text small {
+            color: var(--gold);
+            letter-spacing: 4px;
+            font-size: 11px
+        }
+
+        .organizer-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 47px;
+            line-height: 1.2;
+            font-weight: 500;
+            margin: 24px 0
+        }
+
+        .organizer-text p {
+            color: var(--muted);
+            line-height: 1.9;
+            font-size: 15px;
+            margin-bottom: 28px
+        }
+
+        footer {
+            background: #17111D;
+            color: #EDE5ED;
+            padding: 70px 10.8% 25px
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 70px;
+            padding-bottom: 50px
+        }
+
+        .footer-logo {
+            font-size: 34px
+        }
+
+        .footer-content p {
+            color: #B9AEBB;
+            line-height: 1.9;
+            font-size: 13px;
+            margin-top: 20px;
+            max-width: 350px
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 17px
+        }
+
+        .footer-links strong {
+            color: var(--gold-light);
+            font-size: 12px;
+            letter-spacing: 2px
+        }
+
+        .footer-links a {
+            color: #B9AEBB;
+            font-size: 13px
+        }
+
+        .footer-links a:hover {
+            color: var(--gold-light)
+        }
+
+        .copyright {
+            border-top: 1px solid #e4c88f2e;
+            padding-top: 23px;
+            text-align: center;
+            color: #938895;
+            font-size: 11px
+        }
+
+        .login-modal,
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #120d15bf;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-y: auto
+        }
+
+        .login-modal {
+            z-index: 600
+        }
+
+        .login-modal.active,
+        .modal.active {
+            display: flex
+        }
+
+        .login-box {
+            position: relative;
+            background: var(--cream-light);
+            width: 100%;
+            max-width: 430px;
+            padding: 42px;
+            border: 1px solid var(--gold)
+        }
+
+        .login-box .eyebrow {
+            margin-bottom: 15px
+        }
+
+        .login-box h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            font-weight: 500;
+            margin-bottom: 10px
+        }
+
+        .login-box>p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 25px
+        }
+
+        .login-box label {
+            display: block;
+            font-size: 11px;
+            letter-spacing: 1px;
+            margin: 18px 0 9px;
+            color: #6E626F
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #D8CCB9;
+            background: white;
+            font-family: inherit;
+            outline: none
+        }
+
+        .login-submit {
+            width: 100%;
+            margin-top: 25px
+        }
+
+        .login-message {
+            font-size: 13px;
+            margin-top: 15px;
+            color: #A33A35;
+            line-height: 1.5
+        }
+
+        .login-close {
+            position: absolute;
+            top: 12px;
+            right: 15px;
+            border: none;
+            background: transparent;
+            font-size: 27px
+        }
+
+        .modal {
+            z-index: 500
+        }
+
+        .modal-content {
+            position: relative;
+            background: var(--cream-light);
+            width: 100%;
+            max-width: 650px;
+            max-height: 92vh;
+            overflow-y: auto;
+            border: 1px solid var(--gold)
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover
+        }
+
+        .modal-body {
+            padding: 30px
+        }
+
+        .modal-body h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            font-weight: 500;
+            margin: 12px 0
+        }
+
+        .modal-body p {
+            color: var(--muted);
+            line-height: 1.8;
+            font-size: 14px;
+            margin-bottom: 13px
+        }
+
+        .detail-label {
+            color: var(--gold);
+            font-size: 10px;
+            letter-spacing: 2px;
+            font-weight: 700
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            z-index: 2;
+            width: 38px;
+            height: 38px;
+            background: var(--plum);
+            border: 1px solid var(--gold);
+            color: white;
+            font-size: 24px
+        }
+
+        .ticket-selector {
+            margin: 25px 0;
+            padding: 22px;
+            background: #F0E9DE;
+            border: 1px solid #D9C8A7
+        }
+
+        .ticket-selector label {
+            display: block;
+            color: #9A733C;
+            font-size: 11px;
+            letter-spacing: 2px;
+            font-weight: 700;
+            margin-bottom: 15px
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 15px
+        }
+
+        .quantity-btn {
+            width: 48px;
+            height: 45px;
+            flex-shrink: 0;
+            background: var(--plum);
+            border: none;
+            color: var(--gold-light);
+            font-size: 24px
+        }
+
+        .quantity-btn:disabled {
+            opacity: .4;
+            cursor: not-allowed
+        }
+
+        .quantity-control input {
+            width: 100%;
+            min-width: 0;
+            height: 45px;
+            text-align: center;
+            background: white;
+            border: 1px solid #D8C9B4;
+            font-size: 20px;
+            font-weight: 700;
+            outline: none
+        }
+
+        .quantity-note {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 12px
+        }
+
+        .booking-total {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 20px;
+            font-size: 12px;
+            letter-spacing: 1px
+        }
+
+        .booking-total strong {
+            color: #9B7135;
+            font-size: 21px
+        }
+
+        .modal-book-button {
+            width: 100%
+        }
+
+        /* ORGANIZER DASHBOARD */
+        .organizer-dashboard {
+            display: none;
+            padding: 65px 10.8%;
+            background: #F4EFE6;
+            min-height: 80vh
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 35px
+        }
+
+        .dashboard-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            font-weight: 500;
+            color: #39243A
+        }
+
+        .dashboard-header p {
+            color: var(--muted);
+            margin-top: 8px
+        }
+
+        .dashboard-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+
+        .dashboard-btn {
+            padding: 13px 19px;
+            background: var(--plum);
+            color: var(--gold-light);
+            border: 1px solid var(--gold);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px
+        }
+
+        .dashboard-btn.gold {
+            background: var(--gold);
+            color: var(--plum)
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 35px
+        }
+
+        .dashboard-card {
+            background: #FAF7F1;
+            border: 1px solid #E5DCCE;
+            padding: 28px
+        }
+
+        .dashboard-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            font-weight: 500;
+            color: #39243A;
+            margin-bottom: 22px
+        }
+
+        .dashboard-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px
+        }
+
+        .dashboard-form label {
+            display: block;
+            font-size: 10px;
+            letter-spacing: 1px;
+            color: #756879;
+            margin-bottom: 7px
+        }
+
+        .dashboard-form input,
+        .dashboard-form textarea,
+        .dashboard-form select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #D8CCB9;
+            background: white;
+            font: 14px 'DM Sans', sans-serif;
+            outline: none
+        }
+
+        .dashboard-form input:focus,
+        .dashboard-form textarea:focus,
+        .dashboard-form select:focus {
+            border-color: var(--gold)
+        }
+
+        .dashboard-form textarea {
+            min-height: 100px;
+            resize: vertical
+        }
+
+        .dashboard-form .full {
+            grid-column: 1/-1
+        }
+
+        .dashboard-form button {
+            justify-self: start
+        }
+
+        .organizer-event-list {
+            display: grid;
+            gap: 15px
+        }
+
+        .organizer-event-item {
+            background: #FAF7F1;
+            border: 1px solid #E5DCCE;
+            padding: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap
+        }
+
+        .organizer-event-item h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            color: #39243A;
+            margin-bottom: 7px
+        }
+
+        .organizer-event-item p {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 5px
+        }
+
+        .event-status {
+            display: inline-block;
+            padding: 7px 12px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            background: #FFF1D9;
+            color: #966B25
+        }
+
+        .event-status.published {
+            background: #E8F1E5;
+            color: #426B3D
+        }
+
+        .dashboard-message {
+            color: var(--muted);
+            padding: 20px 0;
+            font-size: 14px
+        }
+
+        .dashboard-notice {
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 15px;
+            color: #8B6432
+        }
+
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 28px
+        }
+
+        .dashboard-stat {
+            background: #FAF7F1;
+            padding: 22px;
+            border: 1px solid #E5DCCE
+        }
+
+        .dashboard-stat strong {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            color: #9B7135
+        }
+
+        .dashboard-stat span {
+            font-size: 10px;
+            color: var(--muted);
+            letter-spacing: 1px
+        }
+
+        @media(max-width:950px) {
+            .navbar {
+                padding: 0 5%
+            }
+
+            .hero {
+                padding: 60px 6%;
+                gap: 35px
+            }
+
+            .section {
+                padding: 70px 6%
+            }
+
+            .categories {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .event-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .booking-list,
+            .ticket-list {
+                grid-template-columns: 1fr
+            }
+
+            .organizer-section {
+                gap: 35px
+            }
+
+            footer {
+                padding-left: 6%;
+                padding-right: 6%
+            }
+
+            .organizer-dashboard {
+                padding: 55px 6%
+            }
+        }
+
+        @media(max-width:650px) {
+            .navbar {
+                min-height: 75px;
+                padding: 15px 5%;
+                flex-wrap: wrap;
+                gap: 15px
+            }
+
+            .logo {
+                font-size: 23px
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: space-between;
+                gap: 8px;
+                flex-wrap: wrap
+            }
+
+            .nav-links a {
+                font-size: 8px
+            }
+
+            .nav-button {
+                padding: 9px 12px;
+                font-size: 10px
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 35px 6% 60px;
+                gap: 30px
+            }
+
+            .hero-image {
+                height: 270px
+            }
+
+            .hero h1 {
+                font-size: 47px
+            }
+
+            .trust-strip {
+                padding: 25px 3%
+            }
+
+            .trust-item strong {
+                font-size: 17px
+            }
+
+            .trust-item span {
+                font-size: 7px;
+                letter-spacing: 1px
+            }
+
+            .section {
+                padding: 55px 6%
+            }
+
+            .section-heading h2 {
+                font-size: 34px
+            }
+
+            .categories,
+            .event-grid {
+                grid-template-columns: 1fr
+            }
+
+            .category-card {
+                height: 200px
+            }
+
+            .event-toolbar {
+                flex-direction: column
+            }
+
+            .search-box {
+                max-width: none
+            }
+
+            .booking-toolbar {
+                flex-direction: column;
+                align-items: flex-start
+            }
+
+            .promo {
+                margin: 50px 5%;
+                padding: 55px 7%
+            }
+
+            .promo h2 {
+                font-size: 33px
+            }
+
+            .organizer-section {
+                grid-template-columns: 1fr
+            }
+
+            .organizer-image {
+                height: 280px
+            }
+
+            .organizer-text h2 {
+                font-size: 37px
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 35px
+            }
+
+            .footer-content>div:first-child {
+                grid-column: 1/-1
+            }
+
+            .modal-body {
+                padding: 22px
+            }
+
+            .login-box {
+                padding: 30px 23px
+            }
+
+            .booking-card,
+            .ticket-card {
+                padding: 18px
+            }
+
+            .booking-card-top {
+                flex-direction: column
+            }
+
+            .ticket-content {
+                grid-template-columns: 1fr;
+                justify-items: center
+            }
+
+            .ticket-qr {
+                width: 190px;
+                height: 190px
+            }
+
+            .ticket-details {
+                width: 100%;
+                grid-template-columns: 1fr 1fr
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr
+            }
+
+            .dashboard-form {
+                grid-template-columns: 1fr
+            }
+
+            .dashboard-form .full {
+                grid-column: auto
+            }
+
+            .dashboard-stats {
+                grid-template-columns: 1fr
+            }
+
+            .organizer-dashboard {
+                padding: 40px 5%
+            }
+
+            .dashboard-header h2 {
+                font-size: 32px
+            }
+        }
+
+        /* =================================
+   HAPPENIN - REVIEWS & RATINGS
+================================= */
+
+        .event-reviews-section {
+            margin-top: 35px;
+            padding-top: 28px;
+            border-top: 1px solid #e8dfd4;
+        }
+
+        .reviews-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 24px;
+        }
+
+        .reviews-heading h3 {
+            color: #49243e;
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            margin: 6px 0 0;
+        }
+
+        .average-rating {
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .average-rating strong {
+            color: #49243e;
+            font-size: 30px;
+        }
+
+        .average-rating span {
+            color: #c99b42;
+        }
+
+        .average-rating small {
+            color: #81756f;
+            font-size: 12px;
+        }
+
+        #reviewFormSection {
+            background: #f8f3ec;
+            border: 1px solid #e9dfd3;
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        #reviewFormSection h4 {
+            color: #49243e;
+            margin: 0 0 15px;
+        }
+
+        #reviewFormSection label {
+            display: block;
+            color: #5a4652;
+            font-size: 13px;
+            font-weight: 600;
+            margin: 12px 0 7px;
+        }
+
+        #reviewFormSection select,
+        #reviewFormSection textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ded2c7;
+            border-radius: 9px;
+            background: #fff;
+            color: #392b35;
+            font: inherit;
+            box-sizing: border-box;
+        }
+
+        #reviewFormSection textarea {
+            resize: vertical;
+            min-height: 95px;
+        }
+
+        #reviewFormSection button {
+            margin-top: 15px;
+        }
+
+        #reviewFormMessage {
+            color: #49243e;
+            font-size: 13px;
+            margin-bottom: 0;
+        }
+
+        .event-review-card {
+            padding: 18px 0;
+            border-bottom: 1px solid #e9dfd3;
+        }
+
+        .review-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 9px;
+        }
+
+        .review-card-header strong {
+            color: #49243e;
+            font-size: 14px;
+        }
+
+        .review-card-header span {
+            color: #c99b42;
+            font-size: 14px;
+        }
+
+        .event-review-card p {
+            color: #655a60;
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 0 0 9px;
+        }
+
+        .event-review-card small {
+            color: #998d87;
+            font-size: 11px;
+        }
+
+        @media (max-width: 600px) {
+            .reviews-heading h3 {
+                font-size: 21px;
+            }
+
+            #reviewFormSection {
+                padding: 15px;
+            }
+        }
+
+        /* WISHLIST HEART BUTTON */
+        .event-image {
+            position: relative;
+        }
+
+        .wishlist-heart {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 42px;
+            height: 42px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.95);
+            font-size: 21px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+            transition: transform 0.2s ease, background 0.2s ease;
+            z-index: 5;
+        }
+
+        .wishlist-heart:hover {
+            transform: scale(1.12);
+            background: #ffffff;
+        }
+
+        /* Notification Bell */
+        .notification-nav-button {
+            position: relative;
+            border: none;
+            background: transparent;
+            font-size: 22px;
+            cursor: pointer;
+            padding: 8px 12px;
+            color: var(--plum, #512b45);
+            transition: transform 0.2s ease;
+        }
+
+        .notification-nav-button:hover {
+            transform: scale(1.12);
+        }
+
+        .notification-count {
+            position: absolute;
+            top: 0;
+            right: 0;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 4px;
+            border-radius: 50%;
+            background: #c0392b;
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .notification-count.visible {
+            display: flex;
+        }
+
+        /* Notification Panel */
+        .notification-panel {
+            display: none;
+            position: fixed;
+            top: 85px;
+            right: 25px;
+            width: 360px;
+            max-width: calc(100vw - 30px);
+            max-height: 480px;
+            background: #fffdf8;
+            border: 1px solid #eadfce;
+            border-radius: 14px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.16);
+            z-index: 9999;
+            overflow: hidden;
+        }
+
+        .notification-panel.active {
+            display: block;
+        }
+
+        .notification-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px;
+            border-bottom: 1px solid #eadfce;
+        }
+
+        .notification-header h3 {
+            margin: 0;
+            flex: 1;
+            font-size: 17px;
+            color: #512b45;
+        }
+
+        .notification-header button {
+            border: none;
+            background: transparent;
+            color: #8a6748;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .notification-header .notification-close {
+            font-size: 23px;
+            color: #512b45;
+        }
+
+        .notification-list {
+            max-height: 390px;
+            overflow-y: auto;
+        }
+
+        .notification-item {
+            padding: 14px 16px;
+            border-bottom: 1px solid #f0e8dc;
+            cursor: pointer;
+        }
+
+        .notification-item.unread {
+            background: #f8f0e8;
+        }
+
+        .notification-item h4 {
+            margin: 0 0 6px;
+            color: #512b45;
+            font-size: 14px;
+        }
+
+        .notification-item p {
+            margin: 0 0 7px;
+            color: #6f625c;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .notification-item small {
+            color: #a08b79;
+            font-size: 11px;
+        }
+
+        .notification-empty {
+            padding: 25px 15px;
+            text-align: center;
+            color: #8a7b70;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="#home" class="logo">HAPPENIN</a>
+
+        <div class="nav-links">
+            <a href="#home">HOME</a>
+            <a href="#categories">CATEGORIES</a>
+            <a href="#events">EXPLORE</a>
+            <a href="#recommendations">FOR YOU</a>
+            <a href="#my-bookings">MY BOOKINGS</a>
+            <a href="#my-wishlist">MY WISHLIST ❤️</a>
+            <a href="#my-tickets">MY TICKETS</a>
+            <a href="#organizers">ORGANIZERS</a>
+
+            <button class="notification-nav-button" id="notificationBell" onclick="openNotifications()"
+                title="Notifications">
+                🔔
+                <span id="notificationCount" class="notification-count">0</span>
+            </button>
+
+            <button class="nav-button" id="navLoginButton" onclick="showLoginMessage()">
+                SIGN IN
+            </button>
+        </div>
+    </nav>
+
+    <!-- Notification Panel -->
+    <div id="notificationPanel" class="notification-panel">
+        <div class="notification-header">
+            <h3>Notifications 🔔</h3>
+            <button onclick="markAllNotificationsRead()">
+                Mark all as read
+            </button>
+            <button onclick="closeNotifications()" class="notification-close">
+                ×
+            </button>
+        </div>
+
+        <div id="notificationList" class="notification-list">
+            <p class="notification-empty">Sign in to view your notifications.</p>
+        </div>
+    </div>
+
+
+
+    <section class="hero" id="home">
+        <img class="hero-image"
+            src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1200&q=85"
+            alt="Live event concert">
+        <div class="hero-content">
+            <div class="eyebrow">DISCOVER SOMETHING EXTRAORDINARY</div>
+            <h1>Every moment<br>deserves to be<br><span>experienced.</span></h1>
+            <p>Discover unforgettable events, extraordinary experiences and inspiring communities. Find your next
+                favourite moment with HAPPENIN.</p>
+            <a href="#events"><button class="btn-gold">EXPLORE EVENTS →</button></a>
+            <a href="#categories"><button class="btn-outline">DISCOVER MORE</button></a>
+        </div>
+    </section>
+
+    <section class="trust-strip">
+        <div class="trust-item"><strong>Discover</strong><span>EXPLORE NEW EXPERIENCES</span></div>
+        <div class="trust-item"><strong>Experience</strong><span>MAKE EVERY MOMENT COUNT</span></div>
+        <div class="trust-item"><strong>Connect</strong><span>BRING PEOPLE TOGETHER</span></div>
+    </section>
+
+    <section class="section categories-section" id="categories">
+        <div class="section-heading">
+            <small>FIND YOUR INTEREST</small>
+            <h2>Explore Categories</h2>
+            <p>Something exciting is always happening.</p>
+        </div>
+        <div class="categories">
+            <a href="#events" class="category-card" onclick="filterCategory('Technology')">
+                <h3>Technology</h3>
+            </a>
+            <a href="#events" class="category-card" onclick="filterCategory('Music')">
+                <h3>Music & Concerts</h3>
+            </a>
+            <a href="#events" class="category-card" onclick="filterCategory('Business')">
+                <h3>Business</h3>
+            </a>
+            <a href="#events" class="category-card" onclick="filterCategory('Workshop')">
+                <h3>Workshops</h3>
+            </a>
+        </div>
+    </section>
+
+    <section class="section events-section" id="events">
+        <div class="section-heading">
+            <small>HANDPICKED EXPERIENCES</small>
+            <h2>Explore What's Happening</h2>
+            <p>Find events that inspire you, excite you and bring you together.</p>
+        </div>
+        <div class="event-toolbar">
+
+            <input type="text" id="searchInput" class="search-box" placeholder="Search events or locations..."
+                oninput="displayEvents()">
+
+            <select id="categoryFilter" class="filter-select" onchange="displayEvents()">
+                <option value="">All Categories</option>
+                <option value="Technology">Technology</option>
+                <option value="Music">Music</option>
+                <option value="Business">Business</option>
+                <option value="Workshop">Workshop</option>
+                <option value="Education">Education</option>
+            </select>
+
+            <select id="priceFilter" class="filter-select" onchange="displayEvents()">
+                <option value="">All Prices</option>
+                <option value="FREE">Free Events</option>
+                <option value="PAID">Paid Events</option>
+            </select>
+
+            <input type="date" id="dateFilter" class="filter-select" onchange="displayEvents()"
+                title="Filter by event date">
+
+            <input type="text" id="locationFilter" class="filter-select" placeholder="Filter by location..."
+                oninput="displayEvents()">
+
+            <select id="sortFilter" class="filter-select" onchange="displayEvents()">
+                <option value="">Sort By</option>
+                <option value="DATE_ASC">Date: Earliest First</option>
+                <option value="DATE_DESC">Date: Latest First</option>
+                <option value="PRICE_ASC">Price: Low to High</option>
+                <option value="PRICE_DESC">Price: High to Low</option>
+                <option value="POPULARITY">Most Popular</option>
+            </select>
+
+            <button type="button" class="dashboard-btn" onclick="clearEventFilters()">
+                CLEAR FILTERS
+            </button>
+
+        </div>
+        <div class="event-grid" id="eventGrid">
+            <p class="empty-message">Loading experiences...</p>
+        </div>
+    </section>
+
+    <section class="section" id="recommendations">
+        <div class="section-heading">
+            <small>CURATED FOR YOUR INTERESTS</small>
+            <h2>Recommended for You</h2>
+            <p>Discover experiences you might love, selected from HAPPENIN events.</p>
+        </div>
+        <div class="event-grid" id="recommendationGrid">
+            <p class="empty-message">Finding experiences for you...</p>
+        </div>
+    </section>
+
+    <section class="section bookings-section" id="my-bookings">
+        <div class="section-heading">
+            <small>YOUR HAPPENIN EXPERIENCES</small>
+            <h2>My Bookings</h2>
+            <p>All your event reservations, together in one place.</p>
+        </div>
+        <div class="booking-toolbar">
+            <p id="bookingWelcome" style="color:var(--muted);font-size:14px">Sign in to view your bookings.</p>
+            <button class="btn-gold" id="refreshBookingsButton" onclick="loadMyBookings()">REFRESH BOOKINGS ↻</button>
+        </div>
+        <div class="booking-list" id="bookingList">
+            <div class="booking-empty">
+                <h3>Your next experience awaits.</h3>
+                <p>Sign in to see your event bookings here.</p><button class="btn-gold"
+                    onclick="showLoginMessage()">SIGN IN →</button>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="section tickets-section" id="my-wishlist">
+        <div class="section-heading">
+            <small>YOUR SAVED EVENTS</small>
+            <h2>My Wishlist ❤️</h2>
+            <p>All the events you love, saved in one place.</p>
+        </div>
+
+        <div class="booking-toolbar">
+            <p id="wishlistWelcome" style="color:var(--muted);font-size:14px">
+                Sign in to view your wishlist.
+            </p>
+            <button class="btn-gold" onclick="loadMyWishlist()">
+                REFRESH WISHLIST ↻
+            </button>
+        </div>
+
+        <div class="event-grid" id="wishlistGrid">
+            <div class="booking-empty">
+                <h3>Your wishlist is waiting!</h3>
+                <p>Save events using the heart button to see them here.</p>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="section tickets-section" id="my-tickets">
+        <div class="section-heading">
+            <small>YOUR DIGITAL PASSES</small>
+            <h2>My Tickets</h2>
+            <p>Your event tickets, secured in one place. Show your QR code at the event entrance.</p>
+        </div>
+        <div class="booking-toolbar">
+            <p id="ticketWelcome" style="color:var(--muted);font-size:14px">Sign in to view your digital tickets.</p>
+            <button class="btn-gold" id="refreshTicketsButton" onclick="loadMyTickets()">REFRESH TICKETS ↻</button>
+        </div>
+        <div class="ticket-list" id="ticketList">
+            <div class="booking-empty">
+                <h3>Your tickets will appear here.</h3>
+                <p>Book an event to receive your digital ticket and QR code.</p><button class="btn-gold"
+                    onclick="showLoginMessage()">SIGN IN →</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="promo">
+        <div class="eyebrow">YOUR NEXT STORY STARTS HERE</div>
+        <h2>Make Memories That Last</h2>
+        <p>Discover new places, meet inspiring people and experience something unforgettable.</p>
+        <a href="#events"><button class="btn-gold">FIND YOUR NEXT EVENT →</button></a>
+    </section>
+
+    <section class="section" id="organizers">
+        <div class="organizer-section">
+            <img class="organizer-image"
+                src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1200&q=85"
+                alt="Crowd enjoying a live event">
+            <div class="organizer-text">
+                <small>FOR EVENT ORGANIZERS</small>
+                <h2>Make your next event unforgettable.</h2>
+                <p>Bring your vision to life. Create and publish events, reach your audience, manage registrations and
+                    grow your community with HAPPENIN.</p>
+                <button class="btn-gold" onclick="showOrganizerMessage()">START ORGANIZING →</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="organizer-dashboard" id="organizerDashboard">
+        <div class="dashboard-header">
+            <div>
+                <div class="eyebrow">HAPPENIN ORGANIZER PORTAL</div>
+                <h2>Organizer Dashboard</h2>
+                <p id="organizerWelcome">Manage your events and registrations.</p>
+            </div>
+            <div class="dashboard-actions">
+                <button class="dashboard-btn" onclick="loadOrganizerEvents()">REFRESH EVENTS ↻</button>
+                <button class="dashboard-btn gold" onclick="openScanner()">OPEN QR SCANNER</button>
+                <button class="dashboard-btn" onclick="closeOrganizerDashboard()">BACK TO WEBSITE</button>
+            </div>
+        </div>
+
+        <div class="dashboard-stats">
+            <div class="dashboard-stat"><strong id="totalOrganizerEvents">0</strong><span>TOTAL EVENTS</span></div>
+            <div class="dashboard-stat"><strong id="publishedOrganizerEvents">0</strong><span>PUBLISHED EVENTS</span>
+            </div>
+            <div class="dashboard-stat"><strong id="draftOrganizerEvents">0</strong><span>UNPUBLISHED EVENTS</span>
+            </div>
+        </div>
+
+        <!-- ORGANIZER ANALYTICS -->
+        <div class="dashboard-card" id="organizerAnalyticsCard" style="margin-bottom:25px">
+
+            <div class="dashboard-header">
+                <div>
+                    <h3>Business Analytics 📊</h3>
+                    <p style="color:var(--muted);font-size:14px">
+                        Track bookings, ticket sales and event revenue.
+                    </p>
+                </div>
+
+                <button class="dashboard-btn gold" onclick="loadOrganizerAnalytics()">
+                    REFRESH ANALYTICS ↻
+                </button>
+            </div>
+
+            <div class="dashboard-stats">
+                <div class="dashboard-stat">
+                    <strong id="analyticsTotalBookings">0</strong>
+                    <span>CONFIRMED BOOKINGS</span>
+                </div>
+
+                <div class="dashboard-stat">
+                    <strong id="analyticsTicketsSold">0</strong>
+                    <span>TICKETS SOLD</span>
+                </div>
+
+                <div class="dashboard-stat">
+                    <strong id="analyticsTotalRevenue">₹0</strong>
+                    <span>TOTAL REVENUE</span>
+                </div>
+            </div>
+
+            <h3 style="margin-top:25px">Event Performance</h3>
+
+            <div id="organizerEventAnalytics">
+                <p class="dashboard-message">
+                    Your event analytics will appear here.
+                </p>
+            </div>
+
+            <h3 style="margin-top:30px">Last 7 Days – Booking Trends</h3>
+
+            <div id="organizerBookingTrends">
+                <p class="dashboard-message">
+                    Booking trends will appear here.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-grid">
+            <div class="dashboard-card">
+                <h3>Create a New Event</h3>
+                <form class="dashboard-form" id="createEventForm" onsubmit="createOrganizerEvent(event)">
+                    <div class="full"><label for="newEventTitle">EVENT TITLE *</label><input id="newEventTitle"
+                            type="text" placeholder="Enter event title" required maxlength="150"></div>
+                    <div><label for="newEventCategory">CATEGORY *</label><select id="newEventCategory" required>
+                            <option value="">Choose category</option>
+                            <option>Technology</option>
+                            <option>Music</option>
+                            <option>Business</option>
+                            <option>Workshop</option>
+                            <option>Education</option>
+                            <option>Other</option>
+                        </select></div>
+                    <div><label for="newEventLocation">LOCATION *</label><input id="newEventLocation" type="text"
+                            placeholder="City / venue" required></div>
+                    <div class="full"><label for="newEventDescription">DESCRIPTION</label><textarea
+                            id="newEventDescription" placeholder="Describe your event"></textarea></div>
+                    <div><label for="newEventStart">START DATE & TIME *</label><input id="newEventStart"
+                            type="datetime-local" required></div>
+                    <div><label for="newEventEnd">END DATE & TIME *</label><input id="newEventEnd" type="datetime-local"
+                            required></div>
+                    <div><label for="newEventPrice">TICKET PRICE (₹) *</label><input id="newEventPrice" type="number"
+                            min="0" step="0.01" value="0" required></div>
+                    <div><label for="newEventCapacity">TICKET CAPACITY *</label><input id="newEventCapacity"
+                            type="number" min="1" step="1" placeholder="e.g. 100" required></div>
+                    <div class="full"><button class="btn-gold" id="createEventButton" type="submit">CREATE EVENT
+                            →</button></div>
+                </form>
+                <p class="dashboard-notice">New events are created as unpublished drafts. Publish them from My Events
+                    when they are ready.</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Organizer Tools</h3>
+                <p style="color:var(--muted);font-size:14px;line-height:1.9;margin-bottom:20px">Use your organizer
+                    portal to create events, manage publication status and verify attendee QR tickets at the event
+                    entrance.</p>
+                <button class="dashboard-btn gold" style="width:100%;margin-bottom:12px" onclick="openScanner()">OPEN QR
+                    TICKET SCANNER →</button>
+                <button class="dashboard-btn" style="width:100%" onclick="loadOrganizerEvents()">REFRESH MY EVENTS
+                    ↻</button>
+                <p class="dashboard-notice">The QR scanner requires camera permission and a working backend connection.
+                </p>
+            </div>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>My Events</h3>
+            <div class="organizer-event-list" id="organizerEventList">
+                <p class="dashboard-message">Your events will appear here.</p>
+            </div>
+        </div>
+
+        <!-- ORGANIZER EVENT REVIEWS -->
+        <div class="dashboard-card" id="organizerReviewsCard">
+            <h3>Attendee Reviews & Ratings</h3>
+
+            <p style="color:var(--muted);font-size:14px;line-height:1.7">
+                View ratings and feedback submitted by attendees for your events.
+            </p>
+
+            <div class="dashboard-form">
+                <div class="full">
+                    <label for="organizerReviewEventSelect">SELECT YOUR EVENT</label>
+                    <select id="organizerReviewEventSelect">
+                        <option value="">Choose an event</option>
+                    </select>
+                </div>
+
+                <div class="full">
+                    <button class="dashboard-btn gold" type="button" onclick="loadOrganizerReviews()">
+                        VIEW EVENT REVIEWS →
+                    </button>
+                </div>
+            </div>
+
+            <div id="organizerReviewSummary" style="margin-top:20px"></div>
+
+            <div id="organizerReviewList" style="margin-top:15px">
+                <p class="dashboard-message">
+                    Select an event to view its reviews.
+                </p>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="organizer-dashboard" id="adminDashboard" style="display:none">
+
+        <div class="dashboard-header">
+            <div>
+                <div class="eyebrow">HAPPENIN ADMINISTRATION</div>
+                <h2>Admin Dashboard</h2>
+                <p id="adminWelcome">Manage your HAPPENIN platform.</p>
+            </div>
+
+            <div class="dashboard-actions">
+                <button class="dashboard-btn gold" onclick="loadAdminDashboard()">
+                    REFRESH DATA ↻
+                </button>
+                <button class="dashboard-btn" onclick="closeAdminDashboard()">
+                    BACK TO WEBSITE
+                </button>
+            </div>
+        </div>
+
+        <div class="dashboard-stats">
+            <div class="dashboard-stat">
+                <strong id="adminTotalUsers">0</strong>
+                <span>TOTAL USERS</span>
+            </div>
+
+            <div class="dashboard-stat">
+                <strong id="adminTotalAttendees">0</strong>
+                <span>ATTENDEES</span>
+            </div>
+
+            <div class="dashboard-stat">
+                <strong id="adminTotalOrganizers">0</strong>
+                <span>ORGANIZERS</span>
+            </div>
+        </div>
+
+
+        <!-- ADMIN PLATFORM ANALYTICS -->
+        <div class="dashboard-card" id="adminPlatformAnalyticsCard" style="margin-bottom:25px">
+
+            <div class="dashboard-header">
+                <div>
+                    <h3>Platform Analytics 📊</h3>
+                    <p style="color:var(--muted);font-size:14px">
+                        Monitor the overall performance of HAPPENIN.
+                    </p>
+                </div>
+
+                <button class="dashboard-btn gold" onclick="loadAdminPlatformAnalytics()">
+                    REFRESH ANALYTICS ↻
+                </button>
+            </div>
+
+            <div class="dashboard-stats">
+                <div class="dashboard-stat">
+                    <strong id="adminAnalyticsBookings">0</strong>
+                    <span>CONFIRMED BOOKINGS</span>
+                </div>
+
+                <div class="dashboard-stat">
+                    <strong id="adminAnalyticsTickets">0</strong>
+                    <span>TICKETS SOLD</span>
+                </div>
+
+                <div class="dashboard-stat">
+                    <strong id="adminAnalyticsRevenue">₹0</strong>
+                    <span>TOTAL REVENUE</span>
+                </div>
+            </div>
+
+            <h3 style="margin-top:25px">All Event Performance</h3>
+            <div id="adminEventAnalytics">
+                <p class="dashboard-message">Platform event analytics will appear here.</p>
+            </div>
+
+            <h3 style="margin-top:30px">Last 7 Days – Booking Trends</h3>
+            <div id="adminBookingTrends">
+                <p class="dashboard-message">Platform booking trends will appear here.</p>
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-card">
+            <h3>Registered Users</h3>
+
+            <input type="search" id="adminUserSearch" placeholder="Search users by name or email..."
+                oninput="filterAdminUsers()"
+                style="width:100%;padding:13px;margin:15px 0;border:1px solid #ddd;border-radius:8px">
+
+            <div id="adminUserList" class="organizer-event-list">
+                <p class="dashboard-message">User information will appear here.</p>
+            </div>
+        </div>
+
+        <!-- ADMIN PLATFORM REVIEWS -->
+        <div class="dashboard-card" id="adminReviewsCard">
+            <h3>Platform Reviews & Ratings</h3>
+
+            <p style="color:var(--muted);font-size:14px;line-height:1.7">
+                Monitor attendee feedback and ratings across all HAPPENIN events.
+            </p>
+
+            <button class="dashboard-btn gold" type="button" onclick="loadAdminReviews()">
+                LOAD ALL REVIEWS →
+            </button>
+
+            <div id="adminReviewSummary" style="margin-top:20px"></div>
+
+            <div id="adminReviewList" style="margin-top:15px">
+                <p class="dashboard-message">
+                    Click the button to view all platform reviews.
+                </p>
+            </div>
+        </div>
+
+
+    </section>
+
+
+    <footer>
+        <div class="footer-content">
+            <div><a href="#home" class="footer-logo">HAPPENIN</a>
+                <p>Discover. Experience. Connect. A world of extraordinary events and unforgettable moments, all in one
+                    place.</p>
+            </div>
+            <div class="footer-links"><strong>EXPLORE</strong><a href="#events">Discover Events</a><a
+                    href="#categories">Categories</a><a href="#organizers">For Organizers</a></div>
+            <div class="footer-links"><strong>HAPPENIN</strong><a href="#home">About Us</a><a
+                    href="#organizers">Contact</a><a href="#home">Privacy Policy</a></div>
+        </div>
+        <div class="copyright">© 2026 HAPPENIN. All Rights Reserved.</div>
+    </footer>
+
+    <!-- LOGIN MODAL -->
+    <div class="login-modal" id="loginModal" onclick="closeLoginOutside(event)">
+        <div class="login-box">
+            <button class="login-close" type="button" onclick="closeLoginModal()">×</button>
+            <div class="eyebrow">WELCOME TO HAPPENIN</div>
+            <h2>Sign In</h2>
+            <p>Sign in to discover events and book your experiences.</p>
+            <form id="loginForm" onsubmit="loginUser(event)">
+                <label for="loginEmail">EMAIL ADDRESS</label>
+                <input type="email" id="loginEmail" placeholder="Enter your email" autocomplete="username" required>
+                <label for="loginPassword">PASSWORD</label>
+                <input type="password" id="loginPassword" placeholder="Enter your password"
+                    autocomplete="current-password" required>
+                <button type="submit" class="btn-gold login-submit" id="loginSubmit">SIGN IN →</button>
+                <div class="login-message" id="loginMessage" role="alert"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- EVENT DETAILS MODAL -->
+    <div class="modal" id="eventModal" onclick="closeModalOutside(event)">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeEventModal()">×</button>
+            <img id="detailImage" class="modal-image" src="" alt="Event image">
+            <div class="modal-body">
+                <small class="detail-label" id="detailCategory"></small>
+                <h2 id="detailTitle">Event Title</h2>
+                <p id="detailDescription"></p>
+                <p><span class="detail-label">DATE & TIME</span><br><span id="detailDate"></span></p>
+                <p><span class="detail-label">LOCATION</span><br><span id="detailLocation"></span></p>
+
+                <!-- EVENT MAP & DIRECTIONS -->
+                <div id="eventMapSection" style="margin: 20px 0;">
+                    <small class="detail-label">EVENT VENUE MAP</small>
+
+                    <div style="width: 100%; height: 250px; margin-top: 10px; border-radius: 12px; overflow: hidden;">
+                        <iframe id="eventMap" src="" width="100%" height="250" style="border: 0;" loading="lazy"
+                            allowfullscreen referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+
+                    <a id="eventDirections" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold"
+                        style="display: block; text-align: center; text-decoration: none; margin-top: 12px;">
+                        GET DIRECTIONS →
+                    </a>
+                </div>
+
+                <p><span class="detail-label">PRICE PER TICKET</span><br><span id="detailPrice"></span></p>
+                <p><span class="detail-label">CAPACITY</span><br><span id="detailCapacity"></span></p>
+                <div class="ticket-selector">
+                    <label for="ticketCount">SELECT NUMBER OF TICKETS</label>
+                    <div class="quantity-control">
+                        <button type="button" class="quantity-btn" id="decreaseTickets"
+                            onclick="changeTicketQuantity(-1)">−</button>
+                        <input type="number" id="ticketCount" min="1" max="10" value="1" step="1" inputmode="numeric"
+                            onchange="validateTicketQuantity()" oninput="updateBookingTotal()">
+                        <button type="button" class="quantity-btn" id="increaseTickets"
+                            onclick="changeTicketQuantity(1)">+</button>
+                    </div>
+                    <div class="quantity-note" id="quantityNote">Select between 1 and 10 tickets.</div>
+                    <div class="booking-total"><span>TOTAL AMOUNT</span><strong id="bookingTotal">FREE</strong></div>
+                </div>
+                <button class="btn-gold modal-book-button" onclick="startBooking()">BOOK TICKETS →</button>
+
+                <!-- REVIEWS AND RATINGS -->
+                <div class="event-reviews-section">
+
+                    <div class="reviews-heading">
+                        <div>
+                            <small class="detail-label">ATTENDEE FEEDBACK</small>
+                            <h3>Reviews & Ratings</h3>
+                        </div>
+                        <div class="average-rating">
+                            <strong id="eventAverageRating">0.0</strong>
+                            <span>⭐</span>
+                            <small id="eventReviewCount">0 reviews</small>
+                        </div>
+                    </div>
+
+                    <!-- REVIEW FORM -->
+                    <div id="reviewFormSection" style="display:none;">
+                        <h4>Share Your Experience</h4>
+
+                        <label for="reviewRating">Your Rating</label>
+                        <select id="reviewRating">
+                            <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+                            <option value="4">⭐⭐⭐⭐ Very Good</option>
+                            <option value="3">⭐⭐⭐ Good</option>
+                            <option value="2">⭐⭐ Fair</option>
+                            <option value="1">⭐ Poor</option>
+                        </select>
+
+                        <label for="reviewComment">Your Review</label>
+                        <textarea id="reviewComment" maxlength="1000" placeholder="Tell others about your experience..."
+                            rows="4"></textarea>
+
+                        <button class="btn-gold" onclick="submitEventReview()">
+                            SUBMIT REVIEW →
+                        </button>
+
+                        <p id="reviewFormMessage"></p>
+                    </div>
+
+                    <!-- REVIEW LIST -->
+                    <div id="eventReviewList">
+                        <p>Loading reviews...</p>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = "http://localhost:8080/api/events";
+        let adminUsers = [];
+        const LOGIN_URL = "http://localhost:8080/api/users/login";
+        const BOOKING_URL = "http://localhost:8080/api/bookings";
+        const TICKET_URL = "http://localhost:8080/api/tickets";
+        const PAYMENT_URL = "http://localhost:8080/api/payments";
+
+
+        let allEvents = [];
+        let selectedEvent = null;
+        let organizerEvents = [];
+        let userBookings = [];
+        let wishlistEvents = [];
+
+        const fallbackImages = {
+            Technology: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=900",
+            Music: "https://images.unsplash.com/photo-1506157786151-b8491531f063?w=900",
+            Business: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=900",
+            Workshop: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=900",
+            Education: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=900"
+        };
+
+        function getEventImage(event) {
+            return fallbackImages[event.category] || "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=900";
+        }
+
+        function getLoggedInUser() {
+            try { return JSON.parse(sessionStorage.getItem("happeninUser")) } catch { return null }
+        }
+
+        /* WISHLIST FUNCTIONS */
+
+        async function loadWishlist() {
+            const user = getLoggedInUser();
+
+            if (!user || user.role !== "ATTENDEE") {
+                wishlistEvents = [];
+                return;
+            }
+
+            try {
+                const response = await fetch(`http://localhost:8080/api/wishlist/${user.id}`);
+
+                if (!response.ok) {
+                    throw new Error("Could not load wishlist.");
+                }
+
+                wishlistEvents = await response.json();
+
+            } catch (error) {
+                console.error("Wishlist loading error:", error);
+                wishlistEvents = [];
+            }
+        }
+
+        async function toggleWishlist(eventId) {
+            const user = getLoggedInUser();
+
+            if (!user) {
+                alert("Please sign in to save events.");
+                return;
+            }
+
+            if (user.role !== "ATTENDEE") {
+                alert("Only attendees can use the wishlist.");
+                return;
+            }
+
+            const alreadySaved = wishlistEvents.some(
+                item => Number(item.eventId) === Number(eventId)
+            );
+
+            try {
+                const url = `http://localhost:8080/api/wishlist/${user.id}/${eventId}`;
+
+                const response = await fetch(url, {
+                    method: alreadySaved ? "DELETE" : "POST"
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.message || "Wishlist update failed.");
+                }
+
+                await loadMyWishlist();
+                displayEvents();
+
+                alert(alreadySaved
+                    ? "Event removed from your wishlist."
+                    : "Event added to your wishlist!");
+
+            } catch (error) {
+                alert(error.message);
+            }
+        }
+
+
+        /* DISPLAY MY WISHLIST */
+
+        async function loadMyWishlist() {
+            const user = getLoggedInUser();
+            const grid = document.getElementById("wishlistGrid");
+            const welcome = document.getElementById("wishlistWelcome");
+
+            if (!user) {
+                welcome.textContent = "Please sign in to view your wishlist.";
+                grid.innerHTML = `
+            <div class="booking-empty">
+                <h3>Sign in to continue</h3>
+                <p>Your saved events will appear here.</p>
+                <button class="btn-gold" onclick="showLoginMessage()">SIGN IN →</button>
+            </div>`;
+                return;
+            }
+
+            if (user.role !== "ATTENDEE") {
+                welcome.textContent = "Wishlist is available for attendees only.";
+                grid.innerHTML = "";
+                return;
+            }
+
+            welcome.textContent = "Your saved events ❤️";
+            grid.innerHTML = '<p class="empty-message">Loading your wishlist...</p>';
+
+            await loadWishlist();
+
+            if (!wishlistEvents.length) {
+                grid.innerHTML = `
+            <div class="booking-empty">
+                <h3>Your wishlist is empty!</h3>
+                <p>Explore events and tap the heart to save your favourites.</p>
+            </div>`;
+                return;
+            }
+
+            grid.innerHTML = wishlistEvents.map(item => {
+                const eventId = Number(item.eventId);
+                const existingEvent = allEvents.find(
+                    event => Number(event.id) === eventId
+                );
+
+                const image = getEventImage(existingEvent || {
+                    title: item.title,
+                    category: item.category
+                });
+
+                const price = Number(item.price) === 0
+                    ? "FREE"
+                    : "₹" + Number(item.price).toLocaleString("en-IN");
+
+                const date = item.startDateTime
+                    ? new Date(item.startDateTime).toLocaleDateString("en-IN", {
+                        day: "numeric",
+                        month: "short",
+                        year: "numeric"
+                    })
+                    : "Date to be announced";
+
+                return `
+            <article class="event-card">
+                <div class="event-image">
+                    <img src="${image}" alt="${escapeHTML(item.title)}">
+                    <span class="event-tag">${escapeHTML(item.category || "EVENT")}</span>
+                    <button class="wishlist-heart"
+                        onclick="toggleWishlist(${eventId})"
+                        title="Remove from wishlist">❤️</button>
+                </div>
+                <div class="event-info">
+                    <small>${escapeHTML(date)}</small>
+                    <h3>${escapeHTML(item.title)}</h3>
+                    <p>📍 ${escapeHTML(item.location || "Location to be announced")}</p>
+                    <div class="event-bottom">
+                        <span class="event-price">${price}</span>
+                        <button class="view-event"
+                            onclick="openEventDetails(${eventId})">
+                            VIEW DETAILS →
+                        </button>
+                    </div>
+                </div>
+            </article>`;
+            }).join("");
+        }
+
+        function escapeHTML(value) {
+            return String(value ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[c]));
+        }
+
+        async function readResponse(response) {
+            const text = await response.text();
+            if (!text) return {};
+            try { return JSON.parse(text) } catch { return { message: text } }
+        }
+
+        function updateLoginButton() {
+            const button = document.getElementById("navLoginButton");
+            const user = getLoggedInUser();
+            if (user) {
+                button.textContent = "HI, " + (user.fullName || "USER").split(" ")[0].toUpperCase();
+                button.title = "Click to sign out";
+            } else {
+                button.textContent = "SIGN IN";
+                button.title = "Sign in to HAPPENIN";
+            }
+        }
+
+        /* LOAD EVENTS */
+
+        async function loadEvents() {
+            const grid = document.getElementById("eventGrid");
+
+            try {
+                const response = await fetch(API_URL);
+
+                if (!response.ok) throw new Error("Could not load events");
+
+                allEvents = await response.json();
+
+                if (!Array.isArray(allEvents)) allEvents = [];
+
+                // Load saved wishlist events
+                await loadMyWishlist();
+
+                // Display events with correct heart status
+                displayEvents();
+
+                // Load personalized recommendations
+                await loadRecommendations();
+
+            } catch (error) {
+                console.error(error);
+
+                grid.innerHTML = '<p class="empty-message">Unable to connect to HAPPENIN. Please make sure the backend is running.</p>';
+
+                document.getElementById("recommendationGrid").innerHTML =
+                    '<p class="empty-message">Recommendations are unavailable right now.</p>';
+            }
+        }
+
+
+        /* DISPLAY EVENTS */
+
+        /* DISPLAY EVENTS */
+
+        function displayEvents() {
+            const grid = document.getElementById("eventGrid");
+
+            const search = document.getElementById("searchInput").value.toLowerCase().trim();
+            const category = document.getElementById("categoryFilter").value;
+            const priceFilter = document.getElementById("priceFilter").value;
+            const dateFilter = document.getElementById("dateFilter").value;
+            const locationFilter = document.getElementById("locationFilter").value.toLowerCase().trim();
+            const sortFilter = document.getElementById("sortFilter").value;
+
+            const user = getLoggedInUser();
+
+            let filtered = allEvents.filter(event => {
+                const title = (event.title || "").toLowerCase();
+                const location = (event.location || "").toLowerCase();
+                const eventCategory = (event.category || "").toLowerCase();
+
+                const matchesSearch =
+                    title.includes(search) ||
+                    location.includes(search) ||
+                    eventCategory.includes(search);
+
+                const matchesCategory =
+                    !category || event.category === category;
+
+                const eventPrice = Number(event.price || 0);
+
+                const matchesPrice =
+                    !priceFilter ||
+                    (priceFilter === "FREE" && eventPrice === 0) ||
+                    (priceFilter === "PAID" && eventPrice > 0);
+
+                const eventDate = event.startDateTime
+                    ? String(event.startDateTime).substring(0, 10)
+                    : "";
+
+                const matchesDate =
+                    !dateFilter || eventDate === dateFilter;
+
+                const matchesLocation =
+                    !locationFilter || location.includes(locationFilter);
+
+                return matchesSearch &&
+                    matchesCategory &&
+                    matchesPrice &&
+                    matchesDate &&
+                    matchesLocation;
+            });
+
+            // Sorting
+            if (sortFilter === "DATE_ASC") {
+                filtered.sort((a, b) =>
+                    new Date(a.startDateTime || 0) - new Date(b.startDateTime || 0)
+                );
+            }
+
+            else if (sortFilter === "DATE_DESC") {
+                filtered.sort((a, b) =>
+                    new Date(b.startDateTime || 0) - new Date(a.startDateTime || 0)
+                );
+            }
+
+            else if (sortFilter === "PRICE_ASC") {
+                filtered.sort((a, b) =>
+                    Number(a.price || 0) - Number(b.price || 0)
+                );
+            }
+
+            else if (sortFilter === "PRICE_DESC") {
+                filtered.sort((a, b) =>
+                    Number(b.price || 0) - Number(a.price || 0)
+                );
+            }
+
+            else if (sortFilter === "POPULARITY") {
+                filtered.sort((a, b) => {
+                    const popularityA = Number(
+                        a.totalBookings ?? a.bookingCount ?? a.ticketsSold ?? 0
+                    );
+
+                    const popularityB = Number(
+                        b.totalBookings ?? b.bookingCount ?? b.ticketsSold ?? 0
+                    );
+
+                    return popularityB - popularityA;
+                });
+            }
+
+            if (!filtered.length) {
+                grid.innerHTML =
+                    '<p class="empty-message">No events found. Try changing your filters.</p>';
+                return;
+            }
+
+            grid.innerHTML = filtered.map(event => {
+                const image = getEventImage(event);
+
+                const price = Number(event.price) === 0
+                    ? "FREE"
+                    : "₹" + Number(event.price).toLocaleString("en-IN");
+
+                const date = event.startDateTime
+                    ? new Date(event.startDateTime).toLocaleDateString("en-IN", {
+                        day: "numeric",
+                        month: "short",
+                        year: "numeric"
+                    })
+                    : "Date to be announced";
+
+                const isSaved = wishlistEvents.some(
+                    item => Number(item.eventId) === Number(event.id)
+                );
+
+                const heartButton = user && user.role === "ATTENDEE"
+                    ? `<button class="wishlist-heart"
+                onclick="toggleWishlist(${Number(event.id)})"
+                title="${isSaved ? "Remove from wishlist" : "Add to wishlist"}">
+                ${isSaved ? "❤️" : "🤍"}
+              </button>`
+                    : "";
+
+                return `<article class="event-card">
+            <div class="event-image">
+                <img src="${image}" alt="${escapeHTML(event.title)}">
+                <span class="event-tag">${escapeHTML(event.category || "EVENT")}</span>
+                ${heartButton}
+            </div>
+            <div class="event-info">
+                <small>${escapeHTML(date)}</small>
+                <h3>${escapeHTML(event.title)}</h3>
+                <p>📍 ${escapeHTML(event.location || "Location to be announced")}</p>
+                <div class="event-bottom">
+                    <span class="event-price">${price}</span>
+                    <button class="view-event" onclick="openEventDetails(${Number(event.id)})">
+                        VIEW DETAILS →
+                    </button>
+                </div>
+            </div>
+        </article>`;
+            }).join("");
+        }
+
+        function clearEventFilters() {
+            document.getElementById("searchInput").value = "";
+            document.getElementById("categoryFilter").value = "";
+            document.getElementById("priceFilter").value = "";
+            document.getElementById("dateFilter").value = "";
+            document.getElementById("locationFilter").value = "";
+            document.getElementById("sortFilter").value = "";
+
+            displayEvents();
+        }
+
+        function filterCategory(category) {
+            document.getElementById("categoryFilter").value = category;
+            displayEvents();
+        }
+
+        /* RECOMMENDED FOR YOU */
+        async function loadRecommendations() {
+            const grid = document.getElementById("recommendationGrid");
+            if (!grid) return;
+
+            if (!allEvents.length) {
+                grid.innerHTML = '<p class="empty-message">No events available for recommendations yet.</p>';
+                return;
+            }
+
+            const user = getLoggedInUser();
+            let bookings = [];
+
+            if (user && user.role === "ATTENDEE") {
+                try {
+                    const response = await fetch(BOOKING_URL + "/user/" + encodeURIComponent(user.id));
+                    if (response.ok) {
+                        const data = await response.json();
+                        bookings = Array.isArray(data) ? data : [];
+                        userBookings = bookings;
+                    }
+                } catch (error) { console.error("Recommendation history error:", error) }
+            }
+
+            const activeBookings = bookings.filter(booking => String(booking.bookingStatus || "").toUpperCase() !== "CANCELLED");
+            const bookedEvents = allEvents.filter(event => activeBookings.some(booking =>
+                (booking.eventId != null && Number(booking.eventId) === Number(event.id)) ||
+                (booking.eventTitle && booking.eventTitle.trim().toLowerCase() === String(event.title || "").trim().toLowerCase())
+            ));
+
+            const categoryScores = {};
+            bookedEvents.forEach(event => {
+                const category = String(event.category || "").toLowerCase();
+                if (category) categoryScores[category] = (categoryScores[category] || 0) + 1;
+            });
+
+            const now = new Date();
+            let recommendations = allEvents.filter(event => {
+                const alreadyBooked = bookedEvents.some(booked => Number(booked.id) === Number(event.id));
+                const eventDate = event.startDateTime ? new Date(event.startDateTime) : null;
+                const isUpcoming = !eventDate || (!isNaN(eventDate.getTime()) && eventDate > now);
+                return !alreadyBooked && isUpcoming;
+            });
+
+            recommendations.sort((a, b) => {
+                const scoreA = categoryScores[String(a.category || "").toLowerCase()] || 0;
+                const scoreB = categoryScores[String(b.category || "").toLowerCase()] || 0;
+                if (scoreA !== scoreB) return scoreB - scoreA;
+                const dateA = a.startDateTime ? new Date(a.startDateTime).getTime() : Infinity;
+                const dateB = b.startDateTime ? new Date(b.startDateTime).getTime() : Infinity;
+                return dateA - dateB;
+            });
+
+            recommendations = recommendations.slice(0, 3);
+
+            if (!recommendations.length) {
+                grid.innerHTML = '<p class="empty-message">You have explored all available upcoming events. Check back soon for new experiences!</p>';
+                return;
+            }
+
+            grid.innerHTML = recommendations.map(event => {
+                const image = getEventImage(event);
+                const price = Number(event.price) === 0 ? "FREE" : "₹" + Number(event.price).toLocaleString("en-IN");
+                const date = event.startDateTime ? new Date(event.startDateTime).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "Date to be announced";
+                const category = String(event.category || "").toLowerCase();
+                const reason = categoryScores[category] ? "Because you booked a " + escapeHTML(event.category) + " event" : "A suggested experience for you";
+
+                return `<article class="event-card">
+                    <div class="event-image"><img src="${image}" alt="${escapeHTML(event.title)}"><span class="event-tag">${escapeHTML(event.category || "EVENT")}</span></div>
+                    <div class="event-info"><span class="recommendation-label">✦ RECOMMENDED FOR YOU</span>
+                    <small>${escapeHTML(date)}</small><h3>${escapeHTML(event.title)}</h3>
+                    <p>📍 ${escapeHTML(event.location || "Location to be announced")}</p>
+                    <p class="recommendation-reason">${reason}</p>
+                    <div class="event-bottom"><span class="event-price">${price}</span>
+                    <button class="view-event" onclick="openEventDetails(${Number(event.id)})">VIEW DETAILS →</button></div></div></article>`;
+            }).join("");
+        }
+
+        /* LOGIN AND SIGN OUT */
+        function showLoginMessage() {
+            const user = getLoggedInUser();
+            if (user) {
+                if (confirm("You are signed in as " + user.fullName + ". Do you want to sign out?")) {
+                    sessionStorage.removeItem("happeninUser");
+                    updateLoginButton();
+                    loadMyBookings();
+                    loadMyTickets();
+                    loadRecommendations();
+                    closeOrganizerDashboard();
+                    alert("You have signed out successfully.");
+                }
+                return;
+            }
+            document.getElementById("loginMessage").textContent = "";
+            document.getElementById("loginModal").classList.add("active");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeLoginModal() {
+            document.getElementById("loginModal").classList.remove("active");
+            document.body.style.overflow = "";
+        }
+
+        function closeLoginOutside(event) {
+            if (event.target.id === "loginModal") closeLoginModal();
+        }
+
+
+        async function loginUser(event) {
+            event.preventDefault();
+
+            const email = document.getElementById("loginEmail").value.trim();
+            const password = document.getElementById("loginPassword").value;
+            const message = document.getElementById("loginMessage");
+            const button = document.getElementById("loginSubmit");
+
+            message.textContent = "";
+            button.disabled = true;
+            button.textContent = "SIGNING IN...";
+
+            try {
+                const response = await fetch(LOGIN_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await readResponse(response);
+
+                if (!response.ok) throw new Error(data.message || "Invalid email or password.");
+                if (!data.id || !data.role) throw new Error("Login response is incomplete.");
+
+                const user = {
+                    id: data.id,
+                    fullName: data.fullName,
+                    email: data.email,
+                    role: data.role
+                };
+
+                sessionStorage.setItem("happeninUser", JSON.stringify(user));
+
+                updateLoginButton();
+                closeLoginModal();
+                document.getElementById("loginForm").reset();
+
+                alert("Welcome to HAPPENIN, " + data.fullName + "!");
+
+                if (user.role === "ATTENDEE") {
+                    await loadMyBookings();
+                    await loadMyTickets();
+                    await loadRecommendations();
+
+                    // Refresh wishlist after login
+                    await loadMyWishlist();
+
+                    // Update event card heart buttons
+                    displayEvents();
+                }
+
+            } catch (error) {
+                message.textContent = error.message || "Unable to sign in. Please try again.";
+            } finally {
+                button.disabled = false;
+                button.textContent = "SIGN IN →";
+            }
+        }
+
+        /* EVENT DETAILS */
+        function openEventDetails(eventId) {
+            selectedEvent = allEvents.find(event => Number(event.id) === Number(eventId));
+            if (!selectedEvent) return;
+
+            document.getElementById("detailImage").src = getEventImage(selectedEvent);
+            document.getElementById("detailCategory").textContent = selectedEvent.category || "EVENT";
+            document.getElementById("detailTitle").textContent = selectedEvent.title || "";
+            document.getElementById("detailDescription").textContent = selectedEvent.description || "Discover this exciting experience.";
+            document.getElementById("detailDate").textContent = selectedEvent.startDateTime ? new Date(selectedEvent.startDateTime).toLocaleString("en-IN") : "To be announced";
+            document.getElementById("detailLocation").textContent = selectedEvent.location || "To be announced";
+
+            const eventLocation = (selectedEvent.location || "").trim();
+
+            const mapSection = document.getElementById("eventMapSection");
+            const mapFrame = document.getElementById("eventMap");
+            const directionsLink = document.getElementById("eventDirections");
+
+            if (eventLocation) {
+                const encodedLocation = encodeURIComponent(eventLocation);
+
+                mapFrame.src = `https://www.google.com/maps?q=${encodedLocation}&output=embed`;
+
+                directionsLink.href = `https://www.google.com/maps/dir/?api=1&destination=${encodedLocation}`;
+
+                mapSection.style.display = "block";
+            } else {
+                mapFrame.src = "";
+                directionsLink.href = "#";
+                mapSection.style.display = "none";
+            }
+
+            const price = Number(selectedEvent.price) || 0;
+            document.getElementById("detailPrice").textContent = price === 0 ? "FREE" : "₹" + price.toLocaleString("en-IN");
+            document.getElementById("detailCapacity").textContent = selectedEvent.capacity ?? "Not specified";
+
+            const capacity = Number(selectedEvent.capacity);
+            const maxTickets = Math.min(10, capacity > 0 ? capacity : 10);
+            const input = document.getElementById("ticketCount");
+            input.min = 1;
+            input.max = maxTickets;
+            input.value = 1;
+            document.getElementById("quantityNote").textContent = "You can select up to " + maxTickets + " ticket(s).";
+            updateBookingTotal();
+            loadEventReviews(eventId);
+            document.getElementById("eventModal").classList.add("active");
+            document.body.style.overflow = "hidden";
+        }
+
+
+        async function loadEventReviews(eventId) {
+            const reviewList = document.getElementById("eventReviewList");
+            const averageElement = document.getElementById("eventAverageRating");
+            const countElement = document.getElementById("eventReviewCount");
+            const formSection = document.getElementById("reviewFormSection");
+
+            const user = getLoggedInUser();
+
+            // Only attendees can see the review form.
+            formSection.style.display =
+                user && user.role === "ATTENDEE" ? "block" : "none";
+
+            reviewList.innerHTML = "<p>Loading reviews...</p>";
+
+            try {
+                const response = await fetch(
+                    `http://localhost:8080/api/reviews/events/${eventId}`
+                );
+
+                if (!response.ok) {
+                    throw new Error("Could not load reviews.");
+                }
+
+                const reviews = await response.json();
+
+                const totalReviews = reviews.length;
+
+                const averageRating = totalReviews > 0
+                    ? reviews.reduce((sum, review) => sum + review.rating, 0) / totalReviews
+                    : 0;
+
+                averageElement.textContent = averageRating.toFixed(1);
+                countElement.textContent =
+                    `${totalReviews} ${totalReviews === 1 ? "review" : "reviews"}`;
+
+                if (totalReviews === 0) {
+                    reviewList.innerHTML =
+                        "<p>No reviews yet. Be the first to share your experience!</p>";
+                    return;
+                }
+
+                reviewList.innerHTML = reviews.map(review => `
+            <div class="event-review-card">
+                <div class="review-card-header">
+                    <strong>${escapeHTML(review.attendeeName || "Attendee")}</strong>
+                    <span>${"⭐".repeat(review.rating)}</span>
+                </div>
+                <p>${escapeHTML(review.comment || "No written comment.")}</p>
+                <small>
+                    ${review.createdAt
+                        ? new Date(review.createdAt).toLocaleDateString("en-IN")
+                        : ""}
+                </small>
+            </div>
+        `).join("");
+
+            } catch (error) {
+                console.error("Review loading error:", error);
+                reviewList.innerHTML = "<p>Unable to load reviews. Please try again.</p>";
+            }
+        }
+
+
+        async function submitEventReview() {
+            const user = getLoggedInUser();
+
+            if (!user || user.role !== "ATTENDEE") {
+                alert("Please log in with an attendee account to submit a review.");
+                return;
+            }
+
+            if (!selectedEvent) {
+                alert("Please select an event first.");
+                return;
+            }
+
+            const rating = Number(document.getElementById("reviewRating").value);
+            const comment = document.getElementById("reviewComment").value.trim();
+            const message = document.getElementById("reviewFormMessage");
+
+            message.textContent = "Submitting your review...";
+
+            try {
+                const response = await fetch(
+                    `http://localhost:8080/api/reviews/events/${selectedEvent.id}`,
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            userId: user.id,
+                            rating: rating,
+                            comment: comment
+                        })
+                    }
+                );
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        result.message || result.error || "Unable to submit review."
+                    );
+                }
+
+                message.textContent = "Your review was submitted successfully!";
+                document.getElementById("reviewComment").value = "";
+
+                await loadEventReviews(selectedEvent.id);
+
+            } catch (error) {
+                console.error("Review submission error:", error);
+                message.textContent = error.message;
+            }
+        }
+
+
+        function getMaximumTickets() {
+            return Number(document.getElementById("ticketCount").max) || 10;
+        }
+
+        function changeTicketQuantity(change) {
+            const input = document.getElementById("ticketCount");
+            let quantity = Number(input.value);
+            if (!Number.isInteger(quantity)) quantity = 1;
+            quantity = Math.max(1, Math.min(getMaximumTickets(), quantity + change));
+            input.value = quantity;
+            updateBookingTotal();
+        }
+
+        function validateTicketQuantity() {
+            const input = document.getElementById("ticketCount");
+            let quantity = Number(input.value);
+            if (!Number.isInteger(quantity) || quantity < 1) quantity = 1;
+            input.value = Math.min(quantity, getMaximumTickets());
+            updateBookingTotal();
+        }
+
+        function updateBookingTotal() {
+            if (!selectedEvent) return;
+            const input = document.getElementById("ticketCount");
+            const quantity = Number(input.value);
+            const maximum = getMaximumTickets();
+            document.getElementById("decreaseTickets").disabled = quantity <= 1;
+            document.getElementById("increaseTickets").disabled = quantity >= maximum;
+            const total = (Number(selectedEvent.price) || 0) * (Number.isFinite(quantity) ? quantity : 0);
+            document.getElementById("bookingTotal").textContent = total === 0 ? "FREE" : "₹" + total.toLocaleString("en-IN");
+        }
+
+        function closeEventModal() {
+            document.getElementById("eventModal").classList.remove("active");
+            document.body.style.overflow = "";
+            selectedEvent = null;
+        }
+
+        function closeModalOutside(event) {
+            if (event.target.id === "eventModal") closeEventModal();
+        }
+
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape") { closeEventModal(); closeLoginModal() }
+        });
+
+        /* BOOK EVENT - FREE BOOKING + RAZORPAY PAYMENT */
+        async function startBooking() {
+            if (!selectedEvent) {
+                alert("Please select an event first.");
+                return;
+            }
+
+            const user = getLoggedInUser();
+
+            if (!user) {
+                closeEventModal();
+                alert("Please sign in before booking tickets.");
+                showLoginMessage();
+                return;
+            }
+
+            if (user.role !== "ATTENDEE") {
+                alert("Only attendee accounts can book tickets.");
+                return;
+            }
+
+            validateTicketQuantity();
+            const ticketCount = Number(document.getElementById("ticketCount").value);
+
+            if (!Number.isInteger(ticketCount) || ticketCount < 1 || ticketCount > getMaximumTickets()) {
+                alert("Please select a valid ticket quantity.");
+                return;
+            }
+
+            const button = document.querySelector(".modal-book-button");
+            button.disabled = true;
+            button.textContent = "PROCESSING...";
+
+            try {
+                const eventId = selectedEvent.id;
+                const eventTitle = selectedEvent.title;
+                const price = Number(selectedEvent.price) || 0;
+
+                /* FREE EVENT: EXISTING BOOKING API */
+                if (price === 0) {
+                    const response = await fetch(BOOKING_URL, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            userId: user.id,
+                            eventId: eventId,
+                            ticketCount: ticketCount
+                        })
+                    });
+
+                    const result = await readResponse(response);
+
+                    if (!response.ok) {
+                        throw new Error(result.message || "Booking failed.");
+                    }
+
+                    if (result.bookingStatus !== "CONFIRMED") {
+                        throw new Error("The free booking was not confirmed.");
+                    }
+
+                    alert(
+                        "BOOKING CONFIRMED!\n\n" +
+                        "Event: " + result.eventTitle +
+                        "\nTickets: " + result.ticketCount +
+                        "\nBooking ID: " + result.bookingId +
+                        "\nStatus: " + result.bookingStatus +
+                        "\n\nYour digital QR ticket will be available in MY TICKETS."
+                    );
+
+                    closeEventModal();
+                    await loadMyBookings();
+                    await loadMyTickets();
+                    await loadRecommendations();
+                    return;
+                }
+
+                /* PAID EVENT: CREATE RAZORPAY ORDER */
+                button.textContent = "CREATING PAYMENT...";
+
+                const orderResponse = await fetch(PAYMENT_URL + "/create-order", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        userId: user.id,
+                        eventId: eventId,
+                        ticketCount: ticketCount
+                    })
+                });
+
+                const orderData = await readResponse(orderResponse);
+
+                if (!orderResponse.ok) {
+                    throw new Error(orderData.message || "Unable to create payment order.");
+                }
+
+                if (!orderData.razorpayOrderId || !orderData.razorpayKeyId || !orderData.amount) {
+                    throw new Error("Invalid payment order received from server.");
+                }
+
+                if (typeof Razorpay === "undefined") {
+                    throw new Error("Razorpay Checkout could not load. Please refresh and try again.");
+                }
+
+                /* RAZORPAY CHECKOUT OPTIONS */
+                const options = {
+                    key: orderData.razorpayKeyId,
+                    amount: orderData.amount,
+                    currency: orderData.currency || "INR",
+                    name: "HAPPENIN",
+                    description: "Tickets for " + eventTitle,
+                    order_id: orderData.razorpayOrderId,
+
+                    prefill: {
+                        name: user.fullName || "",
+                        email: user.email || ""
+                    },
+
+                    theme: {
+                        color: "#C39A55"
+                    },
+
+                    handler: async function (paymentResponse) {
+                        try {
+                            button.disabled = true;
+                            button.textContent = "VERIFYING PAYMENT...";
+
+                            /* VERIFY PAYMENT WITH BACKEND */
+                            const verifyResponse = await fetch(PAYMENT_URL + "/verify", {
+                                method: "POST",
+                                headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify({
+                                    bookingId: orderData.bookingId,
+                                    razorpayOrderId: paymentResponse.razorpay_order_id,
+                                    razorpayPaymentId: paymentResponse.razorpay_payment_id,
+                                    razorpaySignature: paymentResponse.razorpay_signature
+                                })
+                            });
+
+                            const verifyData = await readResponse(verifyResponse);
+
+                            if (!verifyResponse.ok) {
+                                throw new Error(verifyData.message || "Payment verification failed.");
+                            }
+
+                            if (verifyData.bookingStatus !== "CONFIRMED") {
+                                throw new Error("Payment could not be confirmed. Please contact support.");
+                            }
+
+                            alert(
+                                "PAYMENT SUCCESSFUL!\n\n" +
+                                "Event: " + (verifyData.eventTitle || eventTitle) +
+                                "\nBooking ID: " + verifyData.bookingId +
+                                "\nTickets: " + verifyData.ticketCount +
+                                "\nPayment ID: " + paymentResponse.razorpay_payment_id +
+                                "\n\nYour booking is confirmed. Your QR tickets are ready!"
+                            );
+
+                            closeEventModal();
+                            await loadMyBookings();
+                            await loadMyTickets();
+                            await loadRecommendations();
+
+                        } catch (error) {
+                            console.error("Payment verification error:", error);
+                            alert(
+                                "PAYMENT WAS RECEIVED, BUT VERIFICATION NEEDS ATTENTION.\n\n" +
+                                error.message +
+                                "\n\nPlease contact HAPPENIN support with your payment ID: " +
+                                paymentResponse.razorpay_payment_id
+                            );
+                        } finally {
+                            button.disabled = false;
+                            button.textContent = "BOOK TICKETS →";
+                        }
+                    },
+
+                    modal: {
+                        ondismiss: function () {
+                            button.disabled = false;
+                            button.textContent = "BOOK TICKETS →";
+                            alert("Payment window closed. Your booking has not been confirmed.");
+                        }
+                    }
+                };
+
+                const razorpay = new Razorpay(options);
+
+                razorpay.on("payment.failed", function (response) {
+                    console.error("Razorpay payment failed:", response.error);
+                    alert("PAYMENT FAILED\n\n" + (response.error.description || "Please try again."));
+                    button.disabled = false;
+                    button.textContent = "BOOK TICKETS →";
+                });
+
+                razorpay.open();
+
+            } catch (error) {
+                console.error("Booking/payment error:", error);
+                alert(error.message || "Unable to process your booking. Please try again.");
+                button.disabled = false;
+                button.textContent = "BOOK TICKETS →";
+            }
+        }
+
+        /* MY BOOKINGS */
+        async function loadMyBookings() {
+            const user = getLoggedInUser();
+            const list = document.getElementById("bookingList");
+            const welcome = document.getElementById("bookingWelcome");
+            const refresh = document.getElementById("refreshBookingsButton");
+
+            if (!user) {
+                welcome.textContent = "Sign in to view your bookings.";
+                list.innerHTML = '<div class="booking-empty"><h3>Your next experience awaits.</h3><p>Sign in to see your event bookings here.</p><button class="btn-gold" onclick="showLoginMessage()">SIGN IN →</button></div>';
+                return;
+            }
+
+            if (user.role !== "ATTENDEE") {
+                welcome.textContent = "My Bookings is available for attendee accounts.";
+                list.innerHTML = '<div class="booking-empty"><h3>Attendee access required</h3><p>Sign in with an attendee account to view event bookings.</p></div>';
+                return;
+            }
+
+            welcome.textContent = "Welcome back, " + user.fullName + ". Here are your reservations.";
+            list.innerHTML = '<p class="booking-message">Loading your bookings...</p>';
+            refresh.disabled = true;
+            refresh.textContent = "LOADING...";
+
+            try {
+                const response = await fetch(BOOKING_URL + "/user/" + encodeURIComponent(user.id));
+                if (!response.ok) throw new Error("Unable to load your bookings.");
+                const bookings = await response.json();
+                userBookings = Array.isArray(bookings) ? bookings : [];
+
+                if (!userBookings.length) {
+                    list.innerHTML = '<div class="booking-empty"><h3>No bookings yet.</h3><p>You have not booked any events. Discover something exciting today.</p><a href="#events"><button class="btn-gold">EXPLORE EVENTS →</button></a></div>';
+                    return;
+                }
+
+                list.innerHTML = userBookings.map(booking => {
+                    const status = String(booking.bookingStatus || "UNKNOWN").toUpperCase();
+                    let statusClass = "";
+                    if (status.includes("PENDING")) statusClass = "pending";
+                    if (status.includes("CANCEL")) statusClass = "cancelled";
+                    const bookingDate = booking.bookingDate ? new Date(booking.bookingDate).toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "Not available";
+                    const canCancel = status !== "CANCELLED";
+
+                    return `<article class="booking-card">
+                        <div class="booking-card-top"><div><h3>${escapeHTML(booking.eventTitle || "Event")}</h3><span class="booking-id">BOOKING ID: #${escapeHTML(booking.bookingId)}</span></div>
+                        <span class="booking-status ${statusClass}">${escapeHTML(status.replaceAll("_", " "))}</span></div>
+                        <div class="booking-details">
+                            <div class="booking-detail"><small>NUMBER OF TICKETS</small><strong>${escapeHTML(booking.ticketCount)}</strong></div>
+                            <div class="booking-detail"><small>BOOKING DATE</small><strong>${escapeHTML(bookingDate)}</strong></div>
+                            <div class="booking-detail"><small>BOOKED BY</small><strong>${escapeHTML(booking.attendeeName || user.fullName)}</strong></div>
+                            <div class="booking-detail"><small>BOOKING STATUS</small><strong>${escapeHTML(status.replaceAll("_", " "))}</strong></div>
+                        </div>
+                        ${canCancel ? `<div class="booking-actions"><button class="cancel-booking-btn" id="cancelButton-${Number(booking.bookingId)}" onclick="cancelBooking(${Number(booking.bookingId)})">CANCEL BOOKING</button></div>` : ""}
+                    </article>`;
+                }).join("");
+
+            } catch (error) {
+                console.error("My bookings error:", error);
+                list.innerHTML = `<div class="booking-empty"><h3>Couldn't load your bookings.</h3><p>${escapeHTML(error.message)}</p><button class="btn-gold" onclick="loadMyBookings()">TRY AGAIN ↻</button></div>`;
+            } finally {
+                refresh.disabled = false;
+                refresh.textContent = "REFRESH BOOKINGS ↻";
+            }
+        }
+
+        /* MY DIGITAL TICKETS */
+        async function loadMyTickets() {
+            const user = getLoggedInUser();
+            const list = document.getElementById("ticketList");
+            const welcome = document.getElementById("ticketWelcome");
+            const refresh = document.getElementById("refreshTicketsButton");
+
+            if (!user) {
+                welcome.textContent = "Sign in to view your digital tickets.";
+                list.innerHTML = '<div class="booking-empty"><h3>Your tickets will appear here.</h3><p>Sign in to access your event QR tickets.</p><button class="btn-gold" onclick="showLoginMessage()">SIGN IN →</button></div>';
+                return;
+            }
+
+            if (user.role !== "ATTENDEE") {
+                welcome.textContent = "Digital tickets are available for attendee accounts.";
+                list.innerHTML = '<div class="booking-empty"><h3>Attendee access required</h3><p>Sign in with an attendee account to view your tickets.</p></div>';
+                return;
+            }
+
+            welcome.textContent = "Your HAPPENIN digital tickets are ready when you are.";
+            list.innerHTML = '<p class="booking-message">Loading your digital tickets...</p>';
+            refresh.disabled = true;
+            refresh.textContent = "LOADING...";
+
+            try {
+                const response = await fetch(TICKET_URL + "/user/" + encodeURIComponent(user.id));
+                if (!response.ok) throw new Error("Unable to load your tickets. Please try again.");
+                const tickets = await response.json();
+
+                if (!Array.isArray(tickets) || tickets.length === 0) {
+                    list.innerHTML = '<div class="booking-empty"><h3>No digital tickets yet.</h3><p>Once a ticket has been generated for your booking, it will appear here with its QR code.</p><a href="#events"><button class="btn-gold">EXPLORE EVENTS →</button></a></div>';
+                    return;
+                }
+
+                list.innerHTML = tickets.map(ticket => {
+                    const status = String(ticket.ticketStatus || "UNKNOWN").toUpperCase();
+                    let statusClass = "";
+                    if (status === "USED") statusClass = "used";
+                    if (status === "CANCELLED" || status === "INVALID") statusClass = "cancelled";
+                    const eventDate = ticket.eventDate ? new Date(ticket.eventDate).toLocaleString("en-IN", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "Date not available";
+                    const issuedAt = ticket.issuedAt ? new Date(ticket.issuedAt).toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "Not available";
+                    const qrCode = String(ticket.qrCode || "");
+                    const safeQr = qrCode.startsWith("data:image/") ? qrCode : "";
+                    const downloadName = "HAPPENIN-" + String(ticket.ticketCode || ticket.ticketId || "ticket") + ".png";
+
+                    return `<article class="ticket-card">
+                        <div class="ticket-card-top"><div><small class="detail-label">HAPPENIN DIGITAL PASS</small><h3>${escapeHTML(ticket.eventTitle || "Event")}</h3></div>
+                        <span class="ticket-status ${statusClass}">${escapeHTML(status)}</span></div>
+                        <div class="ticket-code">${escapeHTML(ticket.ticketCode || "Ticket code unavailable")}</div>
+                        <div class="ticket-content">
+                            ${safeQr ? `<img class="ticket-qr" src="${safeQr}" alt="QR code for ticket ${escapeHTML(ticket.ticketCode)}">` : '<div class="ticket-qr" style="display:grid;place-items:center;color:#89808D;text-align:center;font-size:12px">QR code unavailable</div>'}
+                            <div class="ticket-details">
+                                <div class="ticket-detail"><small>ATTENDEE</small><strong>${escapeHTML(ticket.attendeeName || user.fullName)}</strong></div>
+                                <div class="ticket-detail"><small>EVENT DATE</small><strong>${escapeHTML(eventDate)}</strong></div>
+                                <div class="ticket-detail"><small>LOCATION</small><strong>${escapeHTML(ticket.eventLocation || "Not specified")}</strong></div>
+                                <div class="ticket-detail"><small>BOOKING ID</small><strong>#${escapeHTML(ticket.bookingId ?? "N/A")}</strong></div>
+                                <div class="ticket-detail"><small>TICKET ID</small><strong>#${escapeHTML(ticket.ticketId ?? "N/A")}</strong></div>
+                                <div class="ticket-detail"><small>ISSUED ON</small><strong>${escapeHTML(issuedAt)}</strong></div>
+                            </div>
+                        </div>
+                        <div class="ticket-actions">${safeQr ? `<a class="ticket-download" href="${safeQr}" download="${escapeHTML(downloadName)}">DOWNLOAD QR CODE ↓</a>` : ""}</div>
+                        <p class="ticket-note">Keep this QR code ready on your phone and present it at the event entrance for verification.</p>
+                    </article>`;
+                }).join("");
+
+            } catch (error) {
+                console.error("My tickets error:", error);
+                list.innerHTML = `<div class="booking-empty"><h3>Couldn't load your tickets.</h3><p>${escapeHTML(error.message)}</p><button class="btn-gold" onclick="loadMyTickets()">TRY AGAIN ↻</button></div>`;
+            } finally {
+                refresh.disabled = false;
+                refresh.textContent = "REFRESH TICKETS ↻";
+            }
+        }
+
+        /* CANCEL BOOKING */
+        async function cancelBooking(bookingId) {
+            const user = getLoggedInUser();
+            if (!user || user.role !== "ATTENDEE") {
+                alert("Please sign in with your attendee account to cancel a booking.");
+                return;
+            }
+
+            if (!confirm("Are you sure you want to cancel booking #" + bookingId + "?\n\nThis action will cancel your reservation.")) return;
+
+            const button = document.getElementById("cancelButton-" + bookingId);
+            if (button) { button.disabled = true; button.textContent = "CANCELLING..." }
+
+            try {
+                const response = await fetch(BOOKING_URL + "/" + encodeURIComponent(bookingId) + "/cancel/" + encodeURIComponent(user.id), { method: "PUT" });
+                const result = await readResponse(response);
+                if (!response.ok) throw new Error(result.message || "Unable to cancel this booking.");
+
+                alert("Booking #" + bookingId + " has been cancelled successfully.");
+                await loadMyBookings();
+                await loadMyTickets();
+                await loadRecommendations();
+
+            } catch (error) {
+                console.error("Cancellation error:", error);
+                alert(error.message || "Unable to connect to HAPPENIN. Please try again.");
+                if (button) { button.disabled = false; button.textContent = "CANCEL BOOKING" }
+            }
+        }
+
+        /* ORGANIZER DASHBOARD */
+
+        function showOrganizerMessage() {
+            const user = getLoggedInUser();
+
+            if (!user) {
+                alert("Please sign in before accessing dashboard features.");
+                showLoginMessage();
+                return;
+            }
+
+            // ADMIN DASHBOARD
+            if (user.role === "ADMIN") {
+                document.getElementById("organizerDashboard").style.display = "none";
+                document.getElementById("organizers").style.display = "none";
+
+                document.getElementById("adminWelcome").textContent =
+                    "Welcome, " + user.fullName + ". Manage your HAPPENIN platform.";
+
+                document.getElementById("adminDashboard").style.display = "block";
+                document.getElementById("adminDashboard").scrollIntoView({
+                    behavior: "smooth"
+                });
+
+                loadAdminDashboard();
+                return;
+            }
+
+            // ORGANIZER DASHBOARD
+            if (user.role !== "ORGANIZER") {
+                alert("Your account does not have organizer access.");
+                return;
+            }
+
+            document.getElementById("adminDashboard").style.display = "none";
+
+            document.getElementById("organizerWelcome").textContent =
+                "Welcome, " + user.fullName + ". Manage your HAPPENIN events here.";
+
+            document.getElementById("organizerDashboard").style.display = "block";
+            document.getElementById("organizers").style.display = "none";
+
+            document.getElementById("organizerDashboard").scrollIntoView({
+                behavior: "smooth"
+            });
+
+            loadOrganizerEvents();
+        }
+
+
+        async function loadAdminDashboard() {
+            const user = getLoggedInUser();
+
+            if (!user || user.role !== "ADMIN") {
+                alert("Admin access required.");
+                return;
+            }
+
+            const userList = document.getElementById("adminUserList");
+            userList.innerHTML =
+                '<p class="dashboard-message">Loading dashboard data...</p>';
+
+            try {
+                const response = await fetch(
+                    "http://localhost:8080/api/admin/" +
+                    encodeURIComponent(user.id) + "/users"
+                );
+
+                if (!response.ok) {
+                    throw new Error("Unable to load users. Please try again.");
+                }
+
+                adminUsers = await response.json();
+
+                const totalUsers = adminUsers.length;
+                const totalAttendees = adminUsers.filter(
+                    u => u.role === "ATTENDEE"
+                ).length;
+                const totalOrganizers = adminUsers.filter(
+                    u => u.role === "ORGANIZER"
+                ).length;
+
+                document.getElementById("adminTotalUsers").textContent = totalUsers;
+                document.getElementById("adminTotalAttendees").textContent = totalAttendees;
+                document.getElementById("adminTotalOrganizers").textContent = totalOrganizers;
+
+                displayAdminUsers(adminUsers);
+                loadAdminPlatformAnalytics();
+
+            } catch (error) {
+                console.error("Admin dashboard error:", error);
+                userList.innerHTML =
+                    `<p class="dashboard-message">${escapeHTML(error.message)}</p>
+             <button class="dashboard-btn" onclick="loadAdminDashboard()">TRY AGAIN</button>`;
+            }
+        }
+
+
+        async function loadAdminReviews() {
+            const user = getLoggedInUser();
+            const summary = document.getElementById("adminReviewSummary");
+            const reviewList = document.getElementById("adminReviewList");
+
+            if (!user || user.role !== "ADMIN") {
+                reviewList.innerHTML =
+                    "<p class='dashboard-message'>Admin access required.</p>";
+                return;
+            }
+
+            summary.innerHTML = "";
+            reviewList.innerHTML =
+                "<p class='dashboard-message'>Loading all platform reviews...</p>";
+
+            try {
+                const response = await fetch(
+                    `http://localhost:8080/api/reviews/admin/${user.id}`
+                );
+
+                if (!response.ok) {
+                    throw new Error("Unable to load platform reviews.");
+                }
+
+                const reviews = await response.json();
+
+                if (!Array.isArray(reviews) || reviews.length === 0) {
+                    summary.innerHTML = "<h4>No reviews yet</h4>";
+                    reviewList.innerHTML =
+                        "<p class='dashboard-message'>No attendee reviews have been submitted yet.</p>";
+                    return;
+                }
+
+                const average = reviews.reduce(
+                    (total, review) => total + Number(review.rating), 0
+                ) / reviews.length;
+
+                summary.innerHTML = `
+            <div class="dashboard-stats">
+                <div class="dashboard-stat">
+                    <strong>${reviews.length}</strong>
+                    <span>TOTAL REVIEWS</span>
+                </div>
+
+                <div class="dashboard-stat">
+                    <strong>${average.toFixed(1)} ⭐</strong>
+                    <span>PLATFORM AVERAGE RATING</span>
+                </div>
+            </div>
+        `;
+
+                reviewList.innerHTML = reviews.map(review => `
+            <article class="event-review-card">
+                <div class="review-card-header">
+                    <strong>${escapeHTML(review.attendeeName || "Attendee")}</strong>
+                    <span>${"⭐".repeat(Number(review.rating))}</span>
+                </div>
+
+                <p>
+                    <strong>Event:</strong>
+                    ${escapeHTML(review.eventTitle || "Unknown Event")}
+                </p>
+
+                <p>${escapeHTML(review.comment || "No written comment.")}</p>
+
+                <small>
+                    ${review.createdAt
+                        ? new Date(review.createdAt).toLocaleDateString("en-IN")
+                        : ""}
+                </small>
+            </article>
+        `).join("");
+
+            } catch (error) {
+                console.error("Admin reviews error:", error);
+
+                reviewList.innerHTML =
+                    `<p class="dashboard-message">${escapeHTML(error.message)}</p>`;
+            }
+        }
+
+
+
+        function displayAdminUsers(users) {
+            const userList = document.getElementById("adminUserList");
+
+            if (!users || users.length === 0) {
+                userList.innerHTML =
+                    '<p class="dashboard-message">No registered users found.</p>';
+                return;
+            }
+
+            userList.innerHTML = users.map(user => {
+                const registeredDate = user.createdAt
+                    ? new Date(user.createdAt).toLocaleDateString("en-IN")
+                    : "Not available";
+
+                return `
+            <article class="organizer-event-item">
+                <div>
+                    <h4>${escapeHTML(user.fullName)}</h4>
+                    <p>${escapeHTML(user.email)}</p>
+                    <p>User ID: #${escapeHTML(user.id)}</p>
+                    <p>Registered: ${escapeHTML(registeredDate)}</p>
+                </div>
+
+                <div>
+                    <span class="event-status published">
+                        ${escapeHTML(user.role)}
+                    </span>
+                </div>
+            </article>
+        `;
+            }).join("");
+        }
+
+
+        function filterAdminUsers() {
+            const searchValue = document
+                .getElementById("adminUserSearch")
+                .value
+                .toLowerCase()
+                .trim();
+
+            const filteredUsers = adminUsers.filter(user =>
+                (user.fullName || "").toLowerCase().includes(searchValue) ||
+                (user.email || "").toLowerCase().includes(searchValue) ||
+                (user.role || "").toLowerCase().includes(searchValue)
+            );
+
+            displayAdminUsers(filteredUsers);
+        }
+
+
+
+
+
+        function closeOrganizerDashboard() {
+            document.getElementById("organizerDashboard").style.display = "none";
+            document.getElementById("organizers").style.display = "block";
+            document.getElementById("organizers").scrollIntoView({ behavior: "smooth" });
+        }
+
+        function closeAdminDashboard() {
+            document.getElementById("adminDashboard").style.display = "none";
+            document.getElementById("organizers").style.display = "block";
+            document.getElementById("organizers").scrollIntoView({ behavior: "smooth" });
+        }
+
+        function openScanner() {
+            const user = getLoggedInUser();
+            if (!user || (user.role !== "ORGANIZER" && user.role !== "ADMIN")) {
+                alert("Organizer access is required to open the QR scanner.");
+                return;
+            }
+            window.location.href = "scanner.html";
+        }
+
+
+
+
+        async function loadOrganizerEvents() {
+            const user = getLoggedInUser();
+            const list = document.getElementById("organizerEventList");
+            const reviewSelect = document.getElementById("organizerReviewEventSelect");
+
+            if (!user || (user.role !== "ORGANIZER" && user.role !== "ADMIN")) {
+                list.innerHTML = '<p class="dashboard-message">Please sign in with an organizer account.</p>';
+                return;
+            }
+
+            list.innerHTML = '<p class="dashboard-message">Loading your events...</p>';
+
+            try {
+                const response = await fetch(
+                    "http://localhost:8080/api/organizer/" +
+                    encodeURIComponent(user.id) + "/events"
+                );
+
+                if (!response.ok) {
+                    throw new Error("Unable to load your events. Please try again.");
+                }
+
+                const events = await response.json();
+                organizerEvents = Array.isArray(events) ? events : [];
+
+                updateOrganizerStats();
+                loadOrganizerAnalytics();
+
+                if (reviewSelect) {
+                    reviewSelect.innerHTML =
+                        '<option value="">Choose an event</option>' +
+                        organizerEvents.map(event =>
+                            `<option value="${Number(event.id)}">${escapeHTML(event.title)}</option>`
+                        ).join("");
+                }
+
+                if (!organizerEvents.length) {
+                    list.innerHTML = '<p class="dashboard-message">You have not created any events yet. Use the form above to create your first event.</p>';
+                    return;
+                }
+
+                list.innerHTML = organizerEvents.map(event => {
+                    const published = event.published === true;
+                    const date = event.startDateTime
+                        ? new Date(event.startDateTime).toLocaleString("en-IN")
+                        : "Date not set";
+
+                    return `<article class="organizer-event-item">
+                <div>
+                    <h4>${escapeHTML(event.title)}</h4>
+                    <p>${escapeHTML(event.category || "Event")} · ${escapeHTML(event.location || "Location not specified")}</p>
+                    <p>Starts: ${escapeHTML(date)}</p>
+                    <p>Price: ${Number(event.price) === 0 ? "FREE" : "₹" + Number(event.price).toLocaleString("en-IN")} · Capacity: ${escapeHTML(event.capacity)}</p>
+                    <p>Event ID: #${escapeHTML(event.id)}</p>
+                </div>
+
+                <div>
+                    <span class="event-status ${published ? "published" : ""}">
+                        ${published ? "PUBLISHED" : "DRAFT"}
+                    </span>
+
+                    <div style="margin-top:12px">
+                        ${published
+                            ? '<span style="font-size:12px;color:#426B3D;font-weight:700">Visible to attendees</span>'
+                            : `<button class="dashboard-btn gold" onclick="publishOrganizerEvent(${Number(event.id)})">PUBLISH EVENT →</button>`
+                        }
+                    </div>
+
+                    <button class="dashboard-btn"
+                        style="margin-top:10px"
+                        onclick="editOrganizerEvent(${Number(event.id)})">
+                        EDIT EVENT ✏️
+                    </button>
+
+                    <button class="dashboard-btn"
+                        style="margin-top:10px"
+                        onclick="loadEventAttendees(${Number(event.id)})">
+                        VIEW ATTENDEES →
+                    </button>
+                </div>
+
+                <div id="attendees-${Number(event.id)}"
+                    style="grid-column:1/-1;margin-top:15px">
+                </div>
+            </article>`;
+                }).join("");
+
+            } catch (error) {
+                console.error("Organizer events error:", error);
+                list.innerHTML = `<p class="dashboard-message">${escapeHTML(error.message)}</p>
+        <button class="dashboard-btn" onclick="loadOrganizerEvents()">TRY AGAIN</button>`;
+            }
+        }
+
+
+        async function loadOrganizerAnalytics() {
+            const user = getLoggedInUser();
+
+            if (!user || (user.role !== "ORGANIZER" && user.role !== "ADMIN")) {
+                return;
+            }
+
+            const eventContainer = document.getElementById("organizerEventAnalytics");
+            const trendsContainer = document.getElementById("organizerBookingTrends");
+
+            try {
+                eventContainer.innerHTML = '<p class="dashboard-message">Loading analytics...</p>';
+                trendsContainer.innerHTML = '<p class="dashboard-message">Loading booking trends...</p>';
+
+                const response = await fetch(
+                    `http://localhost:8080/api/organizer/${user.id}/analytics`
+                );
+
+                if (!response.ok) {
+                    throw new Error("Unable to load organizer analytics.");
+                }
+
+                const data = await response.json();
+
+                document.getElementById("analyticsTotalBookings").textContent =
+                    data.totalBookings ?? 0;
+
+                document.getElementById("analyticsTicketsSold").textContent =
+                    data.ticketsSold ?? 0;
+
+                document.getElementById("analyticsTotalRevenue").textContent =
+                    "₹" + Number(data.totalRevenue ?? 0).toLocaleString("en-IN", {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2
+                    });
+
+                // EVENT PERFORMANCE
+                if (!data.eventAnalytics || data.eventAnalytics.length === 0) {
+                    eventContainer.innerHTML =
+                        '<p class="dashboard-message">No event data available yet.</p>';
+                } else {
+                    eventContainer.innerHTML = data.eventAnalytics.map(event => `
+                <div class="dashboard-stat" style="margin-bottom:12px;text-align:left">
+                    <strong>${escapeHTML(event.eventTitle)}</strong>
+                    <p>Confirmed bookings: ${event.totalBookings}</p>
+                    <p>Tickets sold: ${event.ticketsSold}</p>
+                    <p>Revenue: ₹${Number(event.revenue ?? 0).toLocaleString("en-IN", {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2
+                    })}</p>
+                </div>
+            `).join("");
+                }
+
+                // LAST 7 DAYS BOOKING TRENDS
+                if (!data.bookingTrends || data.bookingTrends.length === 0) {
+                    trendsContainer.innerHTML =
+                        '<p class="dashboard-message">No booking trends available.</p>';
+                } else {
+                    const maxBookings = Math.max(
+                        1,
+                        ...data.bookingTrends.map(day => Number(day.bookings))
+                    );
+
+                    trendsContainer.innerHTML = data.bookingTrends.map(day => {
+                        const percentage =
+                            (Number(day.bookings) / maxBookings) * 100;
+
+                        return `
+                    <div style="margin-bottom:16px">
+                        <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+                            <span>${escapeHTML(day.date)}</span>
+                            <strong>${day.bookings} bookings</strong>
+                        </div>
+
+                        <div style="height:12px;background:var(--border);border-radius:20px;overflow:hidden">
+                            <div style="height:100%;width:${percentage}%;background:var(--gold);border-radius:20px"></div>
+                        </div>
+                    </div>
+                `;
+                    }).join("");
+                }
+
+            } catch (error) {
+                console.error("Analytics error:", error);
+
+                eventContainer.innerHTML =
+                    '<p class="dashboard-message">Unable to load event analytics.</p>';
+
+                trendsContainer.innerHTML =
+                    '<p class="dashboard-message">Unable to load booking trends.</p>';
+            }
+        }
+
+
+        async function loadAdminPlatformAnalytics() {
+            const user = getLoggedInUser();
+
+            if (!user || user.role !== "ADMIN") {
+                return;
+            }
+
+            try {
+                const response = await fetch(
+                    `http://localhost:8080/api/organizer/${user.id}/analytics`
+                );
+
+                if (!response.ok) {
+                    throw new Error("Failed to load platform analytics");
+                }
+
+                const data = await response.json();
+
+                document.getElementById("adminAnalyticsBookings").textContent =
+                    data.totalBookings.toLocaleString("en-IN");
+
+                document.getElementById("adminAnalyticsTickets").textContent =
+                    data.ticketsSold.toLocaleString("en-IN");
+
+                document.getElementById("adminAnalyticsRevenue").textContent =
+                    "₹" + Number(data.totalRevenue).toLocaleString("en-IN", {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2
+                    });
+
+                const eventContainer =
+                    document.getElementById("adminEventAnalytics");
+
+                if (data.eventAnalytics && data.eventAnalytics.length > 0) {
+                    eventContainer.innerHTML = data.eventAnalytics.map(event => `
+                <div class="dashboard-card" style="margin-bottom:12px">
+                    <h4>${escapeHTML(event.eventTitle)}</h4>
+                    <p>Bookings: ${event.totalBookings}</p>
+                    <p>Tickets Sold: ${event.ticketsSold}</p>
+                    <p>Revenue: ₹${Number(event.revenue).toLocaleString("en-IN")}</p>
+                </div>
+            `).join("");
+                } else {
+                    eventContainer.innerHTML =
+                        '<p class="dashboard-message">No event data available yet.</p>';
+                }
+
+                const trendsContainer =
+                    document.getElementById("adminBookingTrends");
+
+                if (data.bookingTrends && data.bookingTrends.length > 0) {
+                    trendsContainer.innerHTML = data.bookingTrends.map(day => `
+                <div style="display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid var(--border)">
+                    <span>${escapeHTML(day.date)}</span>
+                    <strong>${day.bookings} bookings</strong>
+                </div>
+            `).join("");
+                } else {
+                    trendsContainer.innerHTML =
+                        '<p class="dashboard-message">No booking trends available.</p>';
+                }
+
+            } catch (error) {
+                console.error("Admin analytics error:", error);
+
+                document.getElementById("adminEventAnalytics").innerHTML =
+                    '<p class="dashboard-message">Unable to load platform analytics.</p>';
+            }
+        }
+
+
+
+
+        async function loadEventAttendees(eventId) {
+            const user = getLoggedInUser();
+            const panel = document.getElementById("attendees-" + eventId);
+
+            if (!user || !panel) return;
+
+            panel.innerHTML = '<p class="dashboard-message">Loading attendees...</p>';
+
+            try {
+                const response = await fetch(
+                    "http://localhost:8080/api/organizer/" +
+                    encodeURIComponent(user.id) +
+                    "/events/" + encodeURIComponent(eventId) +
+                    "/attendees"
+                );
+
+                if (!response.ok) {
+                    throw new Error("Unable to load attendees.");
+                }
+
+                const attendees = await response.json();
+
+                if (!Array.isArray(attendees) || attendees.length === 0) {
+                    panel.innerHTML = `
+                <div style="padding:15px;background:#F8F4EF;border-radius:10px">
+                    <h4>No attendees yet</h4>
+                    <p>No bookings have been made for this event.</p>
+                </div>`;
+                    return;
+                }
+
+                panel.innerHTML = `
+            <div style="padding:16px;background:#F8F4EF;border-radius:10px">
+                <h4 style="margin-bottom:12px">
+                    Registered Attendees (${attendees.length})
+                </h4>
+
+                ${attendees.map(attendee => `
+                    <div style="padding:12px 0;border-bottom:1px solid #E5DDD4">
+                        <strong>${escapeHTML(attendee.attendeeName || "Attendee")}</strong>
+                        <p>${escapeHTML(attendee.attendeeEmail || "")}</p>
+                        <p>Tickets: ${escapeHTML(attendee.ticketCount ?? 0)}</p>
+                        <p>Booking: ${escapeHTML(attendee.bookingStatus || "Unknown")}</p>
+                        <p>Ticket code: ${escapeHTML(attendee.ticketCode || "Not generated")}</p>
+                        <p>Ticket status: ${escapeHTML(attendee.ticketStatus || "Unknown")}</p>
+                        <p>Booked on: ${escapeHTML(attendee.bookingDate || "Unknown")}</p>
+                    </div>
+                `).join("")}
+            </div>`;
+
+            } catch (error) {
+                console.error("Attendee loading error:", error);
+                panel.innerHTML = `
+            <p class="dashboard-message">${escapeHTML(error.message)}</p>
+            <button class="dashboard-btn"
+                onclick="loadEventAttendees(${Number(eventId)})">
+                TRY AGAIN
+            </button>`;
+            }
+        }
+
+
+        async function loadOrganizerReviews() {
+            const user = getLoggedInUser();
+            const eventId = document.getElementById("organizerReviewEventSelect").value;
+            const summary = document.getElementById("organizerReviewSummary");
+            const reviewList = document.getElementById("organizerReviewList");
+
+            if (!user || (user.role !== "ORGANIZER" && user.role !== "ADMIN")) {
+                reviewList.innerHTML = "<p>Please sign in with an organizer account.</p>";
+                return;
+            }
+
+            if (!eventId) {
+                summary.innerHTML = "";
+                reviewList.innerHTML = "<p>Please select an event first.</p>";
+                return;
+            }
+
+            summary.innerHTML = "";
+            reviewList.innerHTML = "<p>Loading attendee reviews...</p>";
+
+            try {
+                const response = await fetch(
+                    `http://localhost:8080/api/reviews/organizer/${user.id}/events/${eventId}`
+                );
+
+                if (!response.ok) {
+                    throw new Error("Unable to load reviews for this event.");
+                }
+
+                const reviews = await response.json();
+
+                if (!Array.isArray(reviews) || reviews.length === 0) {
+                    summary.innerHTML = "<h4>No ratings yet</h4>";
+                    reviewList.innerHTML =
+                        "<p class='dashboard-message'>No attendees have reviewed this event yet.</p>";
+                    return;
+                }
+
+                const average = reviews.reduce(
+                    (total, review) => total + Number(review.rating), 0
+                ) / reviews.length;
+
+                summary.innerHTML = `
+            <div class="dashboard-stats">
+                <div class="dashboard-stat">
+                    <strong>${average.toFixed(1)} ⭐</strong>
+                    <span>AVERAGE RATING</span>
+                </div>
+                <div class="dashboard-stat">
+                    <strong>${reviews.length}</strong>
+                    <span>TOTAL REVIEWS</span>
+                </div>
+            </div>
+        `;
+
+                reviewList.innerHTML = reviews.map(review => `
+            <article class="event-review-card">
+                <div class="review-card-header">
+                    <strong>${escapeHTML(review.attendeeName || "Attendee")}</strong>
+                    <span>${"⭐".repeat(Number(review.rating))}</span>
+                </div>
+
+                <p>${escapeHTML(review.comment || "No written comment.")}</p>
+
+                <small>
+                    ${review.createdAt
+                        ? new Date(review.createdAt).toLocaleDateString("en-IN")
+                        : ""}
+                </small>
+            </article>
+        `).join("");
+
+            } catch (error) {
+                console.error("Organizer reviews error:", error);
+                reviewList.innerHTML =
+                    `<p class="dashboard-message">${escapeHTML(error.message)}</p>`;
+            }
+        }
+
+
+
+        function updateOrganizerStats() {
+            const total = organizerEvents.length;
+            const published = organizerEvents.filter(event => event.published === true).length;
+            document.getElementById("totalOrganizerEvents").textContent = total;
+            document.getElementById("publishedOrganizerEvents").textContent = published;
+            document.getElementById("draftOrganizerEvents").textContent = total - published;
+        }
+
+        /* CREATE EVENT */
+        async function createOrganizerEvent(event) {
+            event.preventDefault();
+            const user = getLoggedInUser();
+
+            if (!user || (user.role !== "ORGANIZER" && user.role !== "ADMIN")) {
+                alert("Organizer access is required.");
+                return;
+            }
+
+            const start = document.getElementById("newEventStart").value;
+            const end = document.getElementById("newEventEnd").value;
+            const price = Number(document.getElementById("newEventPrice").value);
+            const capacity = Number(document.getElementById("newEventCapacity").value);
+
+            if (new Date(start) >= new Date(end)) {
+                alert("The event end date and time must be after the start date and time.");
+                return;
+            }
+            if (new Date(start) < new Date()) {
+                alert("Please choose a future event start date and time.");
+                return;
+            }
+            if (!Number.isFinite(price) || price < 0) {
+                alert("Please enter a valid ticket price.");
+                return;
+            }
+            if (!Number.isInteger(capacity) || capacity < 1) {
+                alert("Please enter a valid ticket capacity.");
+                return;
+            }
+
+            const eventData = {
+                title: document.getElementById("newEventTitle").value.trim(),
+                description: document.getElementById("newEventDescription").value.trim(),
+                category: document.getElementById("newEventCategory").value,
+                location: document.getElementById("newEventLocation").value.trim(),
+                startDateTime: start,
+                endDateTime: end,
+                price: price,
+                capacity: capacity,
+                organizerId: user.id,
+                organizerName: user.fullName
+            };
+
+            if (!eventData.title || !eventData.category || !eventData.location) {
+                alert("Please complete all required fields.");
+                return;
+            }
+
+            const button = document.getElementById("createEventButton");
+            button.disabled = true;
+            button.textContent = "CREATING EVENT...";
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(eventData)
+                });
+                const result = await readResponse(response);
+                if (!response.ok) throw new Error(result.message || "Could not create event.");
+
+                alert("Your event has been created successfully!\n\nIt is currently saved as a draft. Publish it from My Events when ready.");
+                document.getElementById("createEventForm").reset();
+                document.getElementById("newEventPrice").value = "0";
+                await loadOrganizerEvents();
+                await loadEvents();
+
+            } catch (error) {
+                console.error("Create event error:", error);
+                alert(error.message || "Unable to create your event.");
+            } finally {
+                button.disabled = false;
+                button.textContent = "CREATE EVENT →";
+            }
+        }
+
+        /* PUBLISH EVENT */
+        async function publishOrganizerEvent(eventId) {
+            const user = getLoggedInUser();
+            if (!user || (user.role !== "ORGANIZER" && user.role !== "ADMIN")) {
+                alert("Organizer access is required.");
+                return;
+            }
+
+            if (!confirm("Are you sure you want to publish this event?\n\nIt will become visible to attendees.")) return;
+
+            try {
+                const response = await fetch(API_URL + "/" + encodeURIComponent(eventId) + "/publish/" + encodeURIComponent(user.id), { method: "PUT" });
+                const result = await readResponse(response);
+                if (!response.ok) throw new Error(result.message || "Unable to publish event.");
+
+                alert("Your event has been published successfully!");
+                await loadOrganizerEvents();
+                await loadEvents();
+
+            } catch (error) {
+                console.error("Publish error:", error);
+                alert(error.message || "Unable to publish this event.");
+            }
+        }
+
+
+        async function editOrganizerEvent(eventId) {
+            const event = organizerEvents.find(
+                item => Number(item.id) === Number(eventId)
+            );
+
+            if (!event) {
+                alert("Event not found!");
+                return;
+            }
+
+            const title = prompt("Enter event title:", event.title);
+            if (title === null) return;
+
+            const description = prompt(
+                "Enter event description:",
+                event.description || ""
+            );
+            if (description === null) return;
+
+            const category = prompt("Enter event category:", event.category);
+            if (category === null) return;
+
+            const location = prompt("Enter event location:", event.location);
+            if (location === null) return;
+
+            const startDateTime = prompt(
+                "Enter start date and time (YYYY-MM-DDTHH:MM):",
+                event.startDateTime ? event.startDateTime.substring(0, 16) : ""
+            );
+            if (startDateTime === null) return;
+
+            const endDateTime = prompt(
+                "Enter end date and time (YYYY-MM-DDTHH:MM):",
+                event.endDateTime ? event.endDateTime.substring(0, 16) : ""
+            );
+            if (endDateTime === null) return;
+
+            const price = prompt("Enter event price:", event.price);
+            if (price === null) return;
+
+            const capacity = prompt("Enter event capacity:", event.capacity);
+            if (capacity === null) return;
+
+            if (!title.trim() || !category.trim() || !location.trim()) {
+                alert("Title, category and location cannot be empty.");
+                return;
+            }
+
+            const user = getLoggedInUser();
+
+            const updatedEvent = {
+                organizerId: Number(user.id),
+                title: title.trim(),
+                description: description.trim(),
+                category: category.trim(),
+                location: location.trim(),
+                startDateTime,
+                endDateTime,
+                price: Number(price),
+                capacity: Number(capacity)
+            };
+
+            try {
+                const response = await fetch(
+                    `http://localhost:8080/api/events/${eventId}/organizer/${user.id}`,
+                    {
+                        method: "PUT",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify(updatedEvent)
+                    }
+                );
+
+                if (!response.ok) {
+                    const error = await response.text();
+                    throw new Error(error || "Unable to update event.");
+                }
+
+                alert("Event updated successfully! Attendees have been notified.");
+                await loadOrganizerEvents();
+
+            } catch (error) {
+                console.error("Update event error:", error);
+                alert("Event update failed: " + error.message);
+            }
+        }
+
+
+        /* INITIAL PAGE LOAD */
+        updateLoginButton();
+        loadEvents();
+
+        if (getLoggedInUser()?.role === "ATTENDEE") {
+            loadMyBookings();
+            loadMyTickets();
+        }
+
+        // ================= NOTIFICATIONS =================
+
+        let notificationData = [];
+
+        async function loadNotifications() {
+            const user = getLoggedInUser();
+
+            const list = document.getElementById("notificationList");
+            const countBadge = document.getElementById("notificationCount");
+
+            if (!user) {
+                list.innerHTML = '<p class="notification-empty">Sign in to view your notifications.</p>';
+                countBadge.classList.remove("visible");
+                return;
+            }
+
+            try {
+                const response = await fetch(
+                    `http://localhost:8080/api/notifications/${user.id}`
+                );
+
+                if (!response.ok) {
+                    throw new Error("Unable to load notifications.");
+                }
+
+                notificationData = await response.json();
+
+                const unreadCount = notificationData.filter(
+                    notification => !notification.read
+                ).length;
+
+                countBadge.textContent = unreadCount;
+                countBadge.classList.toggle("visible", unreadCount > 0);
+
+                if (notificationData.length === 0) {
+                    list.innerHTML = `
+                <p class="notification-empty">
+                    You're all caught up! No notifications yet.
+                </p>`;
+                    return;
+                }
+
+                list.innerHTML = notificationData.map(notification => `
+            <div class="notification-item ${notification.read ? "" : "unread"}"
+                 onclick="markNotificationRead(${notification.id})">
+                <h4>${escapeHTML(notification.title || "Notification")}</h4>
+                <p>${escapeHTML(notification.message || "")}</p>
+                <small>
+                    ${notification.createdAt
+                        ? new Date(notification.createdAt).toLocaleString()
+                        : ""}
+                    ${notification.read ? " • Read" : " • Unread"}
+                </small>
+            </div>
+        `).join("");
+
+            } catch (error) {
+                console.error("Notification error:", error);
+                list.innerHTML = `
+            <p class="notification-empty">
+                Could not load notifications. Please try again.
+            </p>`;
+            }
+        }
+
+        async function openNotifications() {
+            const user = getLoggedInUser();
+
+            if (!user) {
+                alert("Please sign in to view notifications.");
+                return;
+            }
+
+            document.getElementById("notificationPanel")
+                .classList.add("active");
+
+            await loadNotifications();
+        }
+
+        function closeNotifications() {
+            document.getElementById("notificationPanel")
+                .classList.remove("active");
+        }
+
+        async function markNotificationRead(notificationId) {
+            const user = getLoggedInUser();
+
+            if (!user) return;
+
+            try {
+                const response = await fetch(
+                    `http://localhost:8080/api/notifications/${user.id}/${notificationId}/read`,
+                    { method: "PUT" }
+                );
+
+                if (!response.ok) {
+                    throw new Error("Could not mark notification as read.");
+                }
+
+                await loadNotifications();
+
+            } catch (error) {
+                console.error(error);
+                alert("Unable to update notification.");
+            }
+        }
+
+        async function markAllNotificationsRead() {
+            const user = getLoggedInUser();
+
+            if (!user) return;
+
+            try {
+                const response = await fetch(
+                    `http://localhost:8080/api/notifications/${user.id}/read-all`,
+                    { method: "PUT" }
+                );
+
+                if (!response.ok) {
+                    throw new Error("Could not mark notifications as read.");
+                }
+
+                await loadNotifications();
+
+            } catch (error) {
+                console.error(error);
+                alert("Unable to mark all notifications as read.");
+            }
+        }
+
+    </script>
+</body>
+
+</html>

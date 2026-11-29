@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAPPENIN | QR Scanner</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <script src="https://unpkg.com/html5-qrcode"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --cream: #F4EFE6;
+            --light: #FAF7F1;
+            --plum: #1B1520;
+            --gold: #C39A55;
+            --gold-light: #E4C88F;
+            --muted: #89808D;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--plum);
+            min-height: 100vh;
+        }
+
+        header {
+            background: var(--plum);
+            color: var(--gold-light);
+            padding: 24px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #C39A55;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            font-weight: 700;
+            letter-spacing: 4px;
+        }
+
+        .back-link {
+            color: var(--gold-light);
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        main {
+            max-width: 850px;
+            margin: 55px auto;
+            padding: 0 20px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .heading small {
+            color: var(--gold);
+            letter-spacing: 4px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 500;
+            margin: 12px 0;
+        }
+
+        .heading p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .scanner-card {
+            background: var(--light);
+            border: 1px solid #DCCDB8;
+            padding: 30px;
+            box-shadow: 0 12px 35px #31232312;
+        }
+
+        .organizer-info {
+            background: #F0E9DE;
+            padding: 15px;
+            margin-bottom: 25px;
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .organizer-info strong {
+            color: #98713B;
+        }
+
+        #reader {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        #reader video {
+            object-fit: cover;
+        }
+
+        .camera-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 22px 0;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .gold-button {
+            background: linear-gradient(110deg, #E7CC96, #C49B59);
+            color: #211725;
+            border: none;
+            padding: 14px 23px;
+            font-weight: 700;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .dark-button {
+            background: var(--plum);
+            color: var(--gold-light);
+            border: 1px solid var(--gold);
+            padding: 14px 23px;
+            font-weight: 700;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .camera-message {
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            margin: 12px 0 25px;
+            line-height: 1.6;
+        }
+
+        .divider {
+            border: 0;
+            border-top: 1px solid #E5DCCE;
+            margin: 25px 0;
+        }
+
+        .manual-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 500;
+            margin-bottom: 14px;
+        }
+
+        .manual-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            min-width: 0;
+            padding: 14px;
+            border: 1px solid #D8CCB9;
+            background: white;
+            font-family: inherit;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: var(--gold);
+        }
+
+        #result {
+            display: none;
+            margin-top: 25px;
+            padding: 22px;
+            border: 1px solid #D8CCB9;
+            background: white;
+        }
+
+        #result.visible {
+            display: block;
+        }
+
+        #result.success {
+            border-left: 5px solid #43834C;
+        }
+
+        #result.failure {
+            border-left: 5px solid #B34A43;
+        }
+
+        #result h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        #result p {
+            font-size: 13px;
+            color: #716775;
+            margin: 8px 0;
+            overflow-wrap: anywhere;
+        }
+
+        #result strong {
+            color: var(--plum);
+        }
+
+        .result-status {
+            display: inline-block;
+            padding: 7px 11px;
+            background: #F0E9DE;
+            color: #98713B;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .notice {
+            text-align: center;
+            font-size: 11px;
+            color: var(--muted);
+            line-height: 1.7;
+            margin-top: 25px;
+        }
+
+        @media(max-width:600px) {
+            header {
+                padding: 20px 5%;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            main {
+                margin: 35px auto;
+            }
+
+            h1 {
+                font-size: 34px;
+            }
+
+            .scanner-card {
+                padding: 18px;
+            }
+
+            .manual-row {
+                flex-direction: column;
+            }
+
+            .manual-row button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="logo">HAPPENIN</a>
+        <a href="index.html" class="back-link">← BACK TO WEBSITE</a>
+    </header>
+
+    <main>
+        <div class="heading">
+            <small>EVENT MANAGEMENT</small>
+            <h1>QR Ticket Scanner</h1>
+            <p>Verify attendee tickets and manage event entry.</p>
+        </div>
+
+        <section class="scanner-card">
+
+            <div class="organizer-info">
+                <span>ORGANIZER: <strong id="organizerName">Loading...</strong></span>
+                <span>ACCOUNT ID: <strong id="organizerId">-</strong></span>
+            </div>
+
+            <div id="reader"></div>
+
+            <div class="camera-actions">
+                <button class="gold-button" id="startButton" onclick="startScanner()">START CAMERA</button>
+                <button class="dark-button" id="stopButton" onclick="stopScanner()" disabled>STOP CAMERA</button>
+            </div>
+
+            <p class="camera-message" id="cameraMessage">
+                Press START CAMERA and allow camera access to scan QR tickets.
+            </p>
+
+            <hr class="divider">
+
+            <div class="manual-section">
+                <h3>Enter Ticket Code Manually</h3>
+                <div class="manual-row">
+                    <input type="text" id="ticketCodeInput" placeholder="Example: HAP-XXXXXXXXXXXX">
+                    <button class="gold-button" id="verifyButton" onclick="verifyManualTicket()">
+                        VERIFY TICKET
+                    </button>
+                </div>
+            </div>
+
+            <div id="result">
+                <span class="result-status" id="resultStatus"></span>
+                <h2 id="resultHeading"></h2>
+                <p id="resultMessage"></p>
+                <p><strong>Ticket Code:</strong> <span id="resultCode"></span></p>
+                <p><strong>Attendee:</strong> <span id="resultAttendee"></span></p>
+                <p><strong>Event:</strong> <span id="resultEvent"></span></p>
+            </div>
+
+            <p class="notice">
+                HAPPENIN TICKET VERIFICATION SYSTEM<br>
+                Each valid ticket can be used only once.
+            </p>
+
+        </section>
+    </main>
+
+    <script>
+        const CHECK_IN_URL = "http://localhost:8080/api/check-in";
+
+        let html5QrCode = null;
+        let scannerRunning = false;
+        let verificationInProgress = false;
+
+        function getLoggedInUser() {
+            try {
+                return JSON.parse(sessionStorage.getItem("happeninUser"));
+            } catch {
+                return null;
+            }
+        }
+
+        function initializePage() {
+            const user = getLoggedInUser();
+
+            if (!user) {
+                alert("Please sign in before accessing the organizer scanner.");
+                window.location.href = "index.html";
+                return false;
+            }
+
+            if (user.role !== "ORGANIZER" && user.role !== "ADMIN") {
+                alert("Only organizers and admins can access the QR scanner.");
+                window.location.href = "index.html";
+                return false;
+            }
+
+            document.getElementById("organizerName").textContent = user.fullName;
+            document.getElementById("organizerId").textContent = user.id;
+
+            return true;
+        }
+
+        async function startScanner() {
+            if (scannerRunning) return;
+
+            if (typeof Html5Qrcode === "undefined") {
+                document.getElementById("cameraMessage").textContent =
+                    "QR scanner library could not load. Check your internet connection.";
+                return;
+            }
+
+            const startButton = document.getElementById("startButton");
+            const stopButton = document.getElementById("stopButton");
+            const message = document.getElementById("cameraMessage");
+
+            startButton.disabled = true;
+            message.textContent = "Starting camera...";
+
+            try {
+                if (!html5QrCode) {
+                    html5QrCode = new Html5Qrcode("reader");
+                }
+
+                const cameras = await Html5Qrcode.getCameras();
+
+                if (!cameras || cameras.length === 0) {
+                    throw new Error("No camera was found on this device.");
+                }
+
+                const preferredCamera =
+                    cameras.find(camera => /back|rear|environment/i.test(camera.label))
+                    || cameras[cameras.length - 1];
+
+                await html5QrCode.start(
+                    preferredCamera.id,
+                    {
+                        fps: 10,
+                        qrbox: { width: 250, height: 250 },
+                        aspectRatio: 1
+                    },
+                    async decodedText => {
+                        if (verificationInProgress) return;
+
+                        verificationInProgress = true;
+                        await stopScanner();
+                        await verifyTicket(decodedText);
+                        verificationInProgress = false;
+                    },
+                    () => { }
+                );
+
+                scannerRunning = true;
+                startButton.disabled = true;
+                stopButton.disabled = false;
+                message.textContent = "Camera active. Point it at an attendee's QR ticket.";
+
+            } catch (error) {
+                console.error("Camera error:", error);
+                message.textContent =
+                    error.message || "Unable to start camera. Check camera permissions.";
+                startButton.disabled = false;
+                stopButton.disabled = true;
+            }
+        }
+
+        async function stopScanner() {
+            if (!html5QrCode || !scannerRunning) {
+                document.getElementById("startButton").disabled = false;
+                document.getElementById("stopButton").disabled = true;
+                return;
+            }
+
+            try {
+                await html5QrCode.stop();
+                scannerRunning = false;
+            } catch (error) {
+                console.error("Camera stop error:", error);
+            }
+
+            document.getElementById("startButton").disabled = false;
+            document.getElementById("stopButton").disabled = true;
+            document.getElementById("cameraMessage").textContent =
+                "Camera stopped. Press START CAMERA to scan another ticket.";
+        }
+
+        function extractTicketCode(qrText) {
+            const text = String(qrText || "").trim();
+            const match = text.match(/HAP-[A-Z0-9]+/i);
+            return match ? match[0].toUpperCase() : text;
+        }
+
+        async function verifyManualTicket() {
+            const input = document.getElementById("ticketCodeInput");
+            const code = input.value.trim();
+
+            if (!code) {
+                alert("Please enter a ticket code.");
+                return;
+            }
+
+            if (verificationInProgress) return;
+
+            verificationInProgress = true;
+            await verifyTicket(code);
+            verificationInProgress = false;
+        }
+
+        async function verifyTicket(qrText) {
+            const user = getLoggedInUser();
+
+            if (!user || (user.role !== "ORGANIZER" && user.role !== "ADMIN")) {
+                alert("Organizer login is required.");
+                window.location.href = "index.html";
+                return;
+            }
+
+            const ticketCode = extractTicketCode(qrText);
+
+            document.getElementById("cameraMessage").textContent =
+                "Verifying ticket with HAPPENIN server...";
+
+            document.getElementById("verifyButton").disabled = true;
+
+            try {
+                const url = CHECK_IN_URL
+                    + "?ticketCode=" + encodeURIComponent(ticketCode)
+                    + "&scannerId=" + encodeURIComponent(user.id);
+
+                const response = await fetch(url, { method: "POST" });
+                const data = await response.json();
+
+                showResult(data);
+
+                if (data.status === "CHECKED_IN") {
+                    document.getElementById("cameraMessage").textContent =
+                        "Ticket accepted. Entry allowed!";
+                } else {
+                    document.getElementById("cameraMessage").textContent =
+                        "Ticket verification finished. Check the result below.";
+                }
+
+                document.getElementById("ticketCodeInput").value = ticketCode;
+
+            } catch (error) {
+                console.error("Verification error:", error);
+                showResult({
+                    success: false,
+                    status: "CONNECTION_ERROR",
+                    message: "Unable to connect to the HAPPENIN backend. Make sure the server is running.",
+                    ticketCode: ticketCode
+                });
+            } finally {
+                document.getElementById("verifyButton").disabled = false;
+            }
+        }
+
+        function showResult(data) {
+            const result = document.getElementById("result");
+
+            result.className = "visible " + (data.success ? "success" : "failure");
+
+            const headings = {
+                CHECKED_IN: "Entry Allowed!",
+                ALREADY_USED: "Ticket Already Used",
+                CANCELLED: "Ticket Cancelled",
+                INVALID: "Invalid Ticket",
+                UNAUTHORIZED: "Access Denied",
+                CONNECTION_ERROR: "Connection Error"
+            };
+
+            document.getElementById("resultStatus").textContent =
+                String(data.status || "UNKNOWN").replaceAll("_", " ");
+
+            document.getElementById("resultHeading").textContent =
+                headings[data.status] || "Verification Result";
+
+            document.getElementById("resultMessage").textContent =
+                data.message || "No additional information.";
+
+            document.getElementById("resultCode").textContent =
+                data.ticketCode || "-";
+
+            document.getElementById("resultAttendee").textContent =
+                data.attendeeName || "Not available";
+
+            document.getElementById("resultEvent").textContent =
+                data.eventTitle || "Not available";
+
+            result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+
+        initializePage();
+    </script>
+
+</body>
+
+</html>

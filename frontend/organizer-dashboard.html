@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAPPENIN | Organizer Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --cream: #f8f5ef;
+            --white: #fffefa;
+            --plum: #48243f;
+            --plum-light: #704568;
+            --gold: #c29a55;
+            --text: #30252e;
+            --muted: #8b8188;
+            --border: #e9e1dc;
+            --green: #397b5b;
+            --shadow: 0 8px 28px rgba(60, 35, 52, .06);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--cream);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .topbar {
+            height: 76px;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6%;
+        }
+
+        .logo {
+            color: var(--plum);
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .top-right {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .avatar {
+            width: 39px;
+            height: 39px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: var(--plum);
+            color: white;
+            font-weight: 700;
+        }
+
+        .back-btn {
+            border: 1px solid var(--border);
+            background: white;
+            padding: 10px 16px;
+            border-radius: 9px;
+            color: var(--plum);
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 38px auto;
+            padding: 0 25px;
+        }
+
+        .heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--plum);
+            font-size: 34px;
+            margin: 0 0 7px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .primary-btn {
+            background: var(--plum);
+            color: white;
+            border: 0;
+            border-radius: 9px;
+            padding: 13px 20px;
+            font-weight: 600;
+        }
+
+        .primary-btn:hover {
+            background: var(--plum-light);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card,
+        .panel {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-card {
+            padding: 23px;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 13px;
+        }
+
+        .stat-value {
+            font-size: 30px;
+            color: var(--plum);
+            font-weight: 700;
+        }
+
+        .stat-note {
+            color: var(--green);
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        .panel {
+            padding: 24px;
+            margin-bottom: 25px;
+        }
+
+        .panel-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: var(--plum);
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            margin: 0;
+        }
+
+        .muted {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th {
+            text-align: left;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 13px 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 17px 12px;
+            border-bottom: 1px solid #f0ebe6;
+            font-size: 13px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            background: #e5f2e9;
+            color: var(--green);
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px 15px;
+            color: var(--muted);
+        }
+
+        .actions {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap;
+        }
+
+        .secondary-btn {
+            border: 1px solid var(--border);
+            color: var(--plum);
+            background: white;
+            padding: 9px 13px;
+            border-radius: 8px;
+        }
+
+        .error {
+            color: #b44343;
+        }
+
+        @media (max-width: 850px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 520px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                padding: 0 18px;
+            }
+
+            .container {
+                padding: 0 15px;
+                margin-top: 25px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .panel {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="logo">HAPPENIN</div>
+        <div class="top-right">
+            <span id="organizerName">Organizer</span>
+            <div class="avatar" id="organizerAvatar">O</div>
+            <button class="back-btn" onclick="goHome()">Back to site</button>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="heading">
+            <div>
+                <h1>Organizer Dashboard</h1>
+                <p class="subtitle">Manage your events and track your performance.</p>
+            </div>
+            <button class="primary-btn" onclick="goHome()">+ Create Event</button>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <div class="stat-label">Total Events</div>
+                <div class="stat-value" id="totalEvents">0</div>
+                <div class="stat-note">Your created events</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Total Bookings</div>
+                <div class="stat-value" id="totalBookings">0</div>
+                <div class="stat-note">Across your events</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Tickets Sold</div>
+                <div class="stat-value" id="ticketsSold">0</div>
+                <div class="stat-note">Ticket quantity booked</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Revenue</div>
+                <div class="stat-value" id="totalRevenue">₹0</div>
+                <div class="stat-note">Based on confirmed bookings</div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>My Events</h2>
+                    <p class="muted">Your published and unpublished events</p>
+                </div>
+                <button class="secondary-btn" onclick="loadDashboard()">Refresh</button>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>EVENT</th>
+                            <th>CATEGORY</th>
+                            <th>DATE</th>
+                            <th>PRICE</th>
+                            <th>CAPACITY</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="eventsTable">
+                        <tr>
+                            <td colspan="6" class="empty">Loading your events...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>Recent Bookings</h2>
+                    <p class="muted">Bookings for your events</p>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>BOOKING ID</th>
+                            <th>EVENT</th>
+                            <th>ATTENDEE</th>
+                            <th>TICKETS</th>
+                            <th>AMOUNT</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookingsTable">
+                        <tr>
+                            <td colspan="6" class="empty">Loading bookings...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="muted" id="bookingMessage"></p>
+        </section>
+
+    </main>
+
+    <script>
+        const API = "http://localhost:8080/api";
+
+        function getLoggedInUser() {
+            try {
+                return JSON.parse(sessionStorage.getItem("happeninUser"));
+            } catch {
+                return null;
+            }
+        }
+
+        function goHome() {
+            window.location.href = "index.html";
+        }
+
+        function escapeHTML(value) {
+            return String(value ?? "").replace(/[&<>"']/g, char => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            })[char]);
+        }
+
+        function formatDate(value) {
+            if (!value) return "—";
+            const date = new Date(value);
+            return isNaN(date) ? "—" : date.toLocaleDateString("en-IN");
+        }
+
+        function formatMoney(value) {
+            return "₹" + Number(value || 0).toLocaleString("en-IN");
+        }
+
+        async function loadDashboard() {
+            const user = getLoggedInUser();
+
+            if (!user || !["ORGANIZER", "ADMIN"].includes(user.role)) {
+                alert("Please sign in with an organizer account.");
+                window.location.href = "index.html";
+                return;
+            }
+
+            document.getElementById("organizerName").textContent =
+                user.fullName || "Organizer";
+
+            document.getElementById("organizerAvatar").textContent =
+                (user.fullName || "O").charAt(0).toUpperCase();
+
+            await loadEvents(user);
+            await loadBookings(user);
+        }
+
+        async function loadEvents(user) {
+            const table = document.getElementById("eventsTable");
+
+            try {
+                const response = await fetch(
+                    `${API}/events/organizer/${user.id}`
+                );
+
+                if (!response.ok) throw new Error("Could not load events.");
+
+                const events = await response.json();
+
+                document.getElementById("totalEvents").textContent = events.length;
+
+                if (!events.length) {
+                    table.innerHTML =
+                        '<tr><td colspan="6" class="empty">No events created yet.</td></tr>';
+                    return;
+                }
+
+                table.innerHTML = events.map(event => `
+            <tr>
+                <td><strong>${escapeHTML(event.title)}</strong></td>
+                <td>${escapeHTML(event.category)}</td>
+                <td>${formatDate(event.startDateTime)}</td>
+                <td>${formatMoney(event.price)}</td>
+                <td>${escapeHTML(event.capacity)}</td>
+                <td>
+                    <span class="status">
+                        ${event.published ? "Published" : "Draft"}
+                    </span>
+                </td>
+            </tr>
+        `).join("");
+
+            } catch (error) {
+                table.innerHTML =
+                    '<tr><td colspan="6" class="empty error">Unable to load events. Check that the backend is running.</td></tr>';
+            }
+        }
+
+        async function loadBookings(user) {
+            const table = document.getElementById("bookingsTable");
+
+            try {
+                const eventResponse = await fetch(
+                    `${API}/events/organizer/${user.id}`
+                );
+
+                if (!eventResponse.ok) throw new Error("Events unavailable.");
+
+                const events = await eventResponse.json();
+
+                let allBookings = [];
+
+                for (const event of events) {
+                    const response = await fetch(
+                        `${API}/bookings/event/${event.id}`
+                    );
+
+                    if (response.ok) {
+                        const bookings = await response.json();
+                        allBookings.push(...bookings);
+                    }
+                }
+
+                const confirmed = allBookings.filter(booking =>
+                    String(booking.status || "").toUpperCase() === "CONFIRMED"
+                );
+
+                document.getElementById("totalBookings").textContent =
+                    confirmed.length;
+
+                document.getElementById("ticketsSold").textContent =
+                    confirmed.reduce((sum, booking) =>
+                        sum + Number(booking.ticketCount || 0), 0);
+
+                const revenue = confirmed.reduce((sum, booking) =>
+                    sum + Number(booking.totalAmount || 0), 0);
+
+                document.getElementById("totalRevenue").textContent =
+                    formatMoney(revenue);
+
+                if (!allBookings.length) {
+                    table.innerHTML =
+                        '<tr><td colspan="6" class="empty">No bookings yet.</td></tr>';
+                    return;
+                }
+
+                table.innerHTML = allBookings.map(booking => `
+            <tr>
+                <td>#${escapeHTML(booking.id)}</td>
+                <td>${escapeHTML(booking.eventTitle || "Event")}</td>
+                <td>${escapeHTML(booking.attendeeName || booking.userName || "Attendee")}</td>
+                <td>${escapeHTML(booking.ticketCount)}</td>
+                <td>${formatMoney(booking.totalAmount)}</td>
+                <td>${escapeHTML(booking.status || "Unknown")}</td>
+            </tr>
+        `).join("");
+
+            } catch (error) {
+                table.innerHTML =
+                    '<tr><td colspan="6" class="empty">Booking details are not available yet. We will connect this section to the backend next.</td></tr>';
+
+                document.getElementById("bookingMessage").textContent =
+                    "Your current backend may not yet have the organizer booking endpoint.";
+            }
+        }
+
+        loadDashboard();
+    </script>
+
+</body>
+
+</html>
