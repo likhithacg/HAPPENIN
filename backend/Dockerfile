@@ -3,8 +3,8 @@ FROM maven:3.10.2-eclipse-temurin-25 AS build
 
 WORKDIR /app
 
-COPY pom.xml .
-COPY src ./src
+COPY backend/pom.xml .
+COPY backend/src ./src
 
 RUN mvn clean package -DskipTests
 
